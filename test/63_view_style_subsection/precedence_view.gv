@@ -1,0 +1,5 @@
+digraph precedence_view {
+compound=true;
+
+test1 [label="F[Test 1|view]"];
+}

@@ -50,6 +50,12 @@ nodes:
         style: "rounded,filled"
         fillcolor: white
         peripheries: "1"
+    # a pure style carrying the label format of the expanded view, the format
+    # becomes the node default of a view referencing the style
+    - id: ["", dinit_service_expanded_node]
+      tags: ["dinit_service"]
+      graphviz:
+        hh_label_format: '<<table border="0" cellspacing="1" cellpadding="0" title="{id}"><tr><td colspan="3">{label}</td></tr><tr><td href="{expanded_from}_{id}_recursive_in.svg"><font point-size="8">in</font></td><td href="{expanded_from}.svg"><font point-size="8">top</font></td><td href="{expanded_from}_{id}_recursive_out.svg"><font point-size="8">out</font></td></tr></table>>'
 
 # Define edge styles for different dependency types
 edges:
@@ -133,6 +139,5 @@ views:
     - id: dinit_service_expanded_view
       nodes: []
       expand: [recursive_in, recursive_out]
-      graphviz:
-          node:
-              node_label_format: '<<table border="0" cellspacing="1" cellpadding="0" title="{id}"><tr><td colspan="3">{label}</td></tr><tr><td href="{expanded_from}_{id}_recursive_in.svg"><font point-size="8">in</font></td><td href="{expanded_from}.svg"><font point-size="8">top</font></td><td href="{expanded_from}_{id}_recursive_out.svg"><font point-size="8">out</font></td></tr></table>>'
+      style:
+          node: dinit_service_expanded_node

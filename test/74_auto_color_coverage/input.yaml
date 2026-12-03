@@ -1,0 +1,66 @@
+nodes:
+    - id: ["", node_style]
+      graphviz:
+          fillcolor: auto
+    - id: ["", scope_style]
+      graphviz:
+          color: auto
+          bgcolor: auto
+          fontcolor: auto
+    - id: [A, node1]
+      style: node_style
+      graphviz:
+          shape: rectangle
+          style: filled
+    - id: [B, node2]
+      graphviz:
+          shape: rectangle
+          style: filled
+          fillcolor: auto
+          color: auto
+          fontcolor: auto
+          bgcolor: auto
+    - id: [Scope, scope]
+      style:
+          node: node_style
+          scope: scope_style
+      graphviz:
+          style: filled
+    - id: [Child, child]
+      scope: scope
+      graphviz:
+          shape: box
+edges:
+    - link: [node1, node2, edge_style]
+      graphviz:
+          color: auto
+          fontcolor: auto
+          bgcolor: auto
+    - link: [node2, child]
+      style: edge_style
+views:
+    - id: default
+      nodes: [node1, node2, scope, child]
+    - id: view_graph
+      nodes: [node1, node2]
+      graphviz:
+          graph:
+              bgcolor: auto
+    - id: view_node
+      nodes: [node1, node2]
+      graphviz:
+          node:
+              fillcolor: auto
+              color: auto
+    - id: view_scope
+      nodes: [scope, child]
+      graphviz:
+          scope:
+              fillcolor: auto
+              color: auto
+    - id: view_edge
+      nodes: [node1, node2]
+      graphviz:
+          edge:
+              color: auto
+              fontcolor: auto

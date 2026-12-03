@@ -10,15 +10,35 @@ from . import hh_node
 from . import util
 
 
-def get_attributes(node, extended_attrs, label_format_key):
-    attrs = dict(extended_attrs)
-    attrs.update(copy.deepcopy(node['graphviz']))
+def get_attributes(node, extended_attrs, mode):
+    graphviz = node['graphviz'][mode]
+    substitutions = hh_node.get_substitutions(node, mode)
+    style = node['style'][mode]
 
-    substitutions = hh_node.get_substitutions(node)
+    # the label format of the node can be the default of the view, the
+    # substitutions of the style declaring it are inherited, the substitutions
+    # of the node take precedence
+    view_substitutions = extended_attrs['substitutions'][mode]
+    if view_substitutions:
+        inherited = dict(view_substitutions)
+        inherited.update(substitutions)
+        substitutions = inherited
+
+    attrs = dict(extended_attrs)
+    if 'scope' == mode:
+        # the scope defaults of the view are applied to the scope
+        # visualization, the attributes of the node take precedence
+        attrs.update(copy.deepcopy(extended_attrs['scope_defaults']))
+
+    label_format = attrs['hh_label_format']
+    attrs.update(copy.deepcopy(graphviz))
+    if attrs.get('hh_label_format') is None:
+        attrs['hh_label_format'] = label_format if label_format is not None else '{label}'
+
     if extended_attrs['expanded_from'] is not None:
         substitutions.update({'expanded_from': extended_attrs['expanded_from']})
 
-    attrs['label'] = attrs[label_format_key].format(**substitutions)
+    attrs['label'] = attrs['hh_label_format'].format(**substitutions)
 
     # fix new line in html labels
     if len(attrs['label']) > 2 and attrs['label'][0] == '<' and attrs['label'][-1] == '>':
@@ -29,7 +49,7 @@ def get_attributes(node, extended_attrs, label_format_key):
 
     util.process_auto_colors(attrs, [
         node['id'],
-        node['style'],
+        style,
         node['label']
     ])
 
@@ -37,35 +57,36 @@ def get_attributes(node, extended_attrs, label_format_key):
 
 
 def get_scope_attributes(node, extended_attrs):
-    attrs = get_attributes(node, extended_attrs, 'scope_label_format')
+    attrs = get_attributes(node, extended_attrs, 'scope')
     attrs['cluster'] = 'true'
     return attrs
 
 
 def get_edge_attributes(edge):
-    attrs = copy.deepcopy(edge['graphviz'])
+    attrs = copy.deepcopy(edge['graphviz']['edge'])
+    style = edge['style']['edge']
 
-    for attr, label, fmt in zip(['taillabel', 'label', 'headlabel'], edge['label'], attrs['label_format']):
-        substitutions = dict(edge['substitutions'])
+    for attr, label, fmt in zip(['taillabel', 'label', 'headlabel'], edge['label'], attrs['hh_label_format']):
+        substitutions = dict(edge['substitutions']['edge'])
         substitutions.update({
             'label': label,
             'id': edge['id'],
             'node_in': edge['in'],
             'node_out': edge['out'],
-            'style': edge['style']
+            'style': style
         })
 
         formatted_label = fmt.format(**substitutions)
         if len(formatted_label) > 0:
             attrs[attr] = formatted_label
 
-    if 'label_format' in attrs:
-        attrs.pop('label_format')
+    if 'hh_label_format' in attrs:
+        attrs.pop('hh_label_format')
 
     util.process_auto_colors(attrs, [
         edge['orig_in'],
         edge['orig_out'],
-        edge['style'],
+        style,
         edge['label']
     ])
 
@@ -80,7 +101,7 @@ def generate_tree(graph, tree, nodes, extended_attrs):
             if 0 == len(node_tuple['subtree']):
                 graph.add_node(
                         pydot.Node(node_tuple['key_path'],
-                                   **get_attributes(node, extended_attrs, 'node_label_format')))
+                                   **get_attributes(node, extended_attrs, 'node')))
             else:
                 subgraph = pydot.Subgraph(
                         graph_name=node_tuple['key_path'],
@@ -96,6 +117,33 @@ class OutputConfig:
         self.fmt = fmt
 
 
+def configure_graph(graph, view, graphviz, extended_attrs):
+    if 'graph' in graphviz:
+        util.process_auto_colors(graphviz['graph'], [view['id']])
+        if 'hh_label_format' in graphviz['graph']:
+            label_format = graphviz['graph'].pop('hh_label_format')
+            extended_attrs['hh_label_format'] = label_format
+            extended_attrs['scope_defaults']['hh_label_format'] = label_format
+        for key, value in graphviz['graph'].items():
+            graph.set(key, value)
+    if 'node' in graphviz:
+        util.process_auto_colors(graphviz['node'], [view['id']])
+        if 'hh_label_format' in graphviz['node']:
+            extended_attrs['hh_label_format'] = graphviz['node'].pop('hh_label_format')
+        graph.set_node_defaults(**graphviz['node'])
+    if 'scope' in graphviz:
+        util.process_auto_colors(graphviz['scope'], [view['id']])
+        scope_defaults = dict(graphviz['scope'])
+        if 'hh_label_format' in scope_defaults:
+            extended_attrs['scope_defaults']['hh_label_format'] = scope_defaults.pop('hh_label_format')
+        extended_attrs['scope_defaults'].update(scope_defaults)
+    if 'edge' in graphviz:
+        util.process_auto_colors(graphviz['edge'], [view['id']])
+        graphviz['edge'].pop('hh_label_format', None)
+        if graphviz['edge']:
+            graph.set_edge_defaults(**graphviz['edge'])
+
+
 def generate(output_config, view, nodes, copied_resources=None):
     output_dir = output_config.output_dir
     temp_dir = output_config.temp_dir
@@ -103,21 +151,18 @@ def generate(output_config, view, nodes, copied_resources=None):
 
     graph = pydot.Dot(graph_name=view['id'], graph_type='digraph')
 
+    # the groups of the view can be shared with its father or with the module
+    # level default, they must not be mutated in place
+    graphviz = copy.deepcopy(view['graphviz'])
+
     extended_attrs = {
-        'node_label_format': '{label}',
-        'scope_label_format': '{label}',
+        'hh_label_format': '{label}',
         'expanded_from': view['expanded_from'],
+        'scope_defaults': {},
+        'substitutions': copy.deepcopy(view.get('substitutions') or {'node': {}, 'scope': {}}),
     }
 
-    if 'graph' in view['graphviz']:
-        for key, value in view['graphviz']['graph'].items():
-            graph.set(key, value)
-    if 'node' in view['graphviz']:
-        for key, value in extended_attrs.items():
-            extended_attrs[key] = view['graphviz']['node'].pop(key, value)
-        graph.set_node_defaults(**view['graphviz']['node'])
-    if 'edge' in view['graphviz']:
-        graph.set_edge_defaults(**view['graphviz']['edge'])
+    configure_graph(graph, view, graphviz, extended_attrs)
 
     graph.set('compound', 'true')
 
@@ -133,8 +178,8 @@ def generate(output_config, view, nodes, copied_resources=None):
                 sorted_childs.sort()
                 edge_out = sorted_childs[0]
             if edge['out'] != edge_out:
-                edge['graphviz']['ltail'] = min(view['node_key_paths'][edge['out']])
-                edge['graphviz']['tailclip'] = 'false'  # workaround for bad angle of the arrow head
+                edge['graphviz']['edge']['ltail'] = min(view['node_key_paths'][edge['out']])
+                edge['graphviz']['edge']['tailclip'] = 'false'  # workaround for bad angle of the arrow head
 
             edge_in = edge['in']
             while edge_in in view['scopes']:
@@ -142,8 +187,8 @@ def generate(output_config, view, nodes, copied_resources=None):
                 sorted_childs.sort()
                 edge_in = sorted_childs[0]
             if edge['in'] != edge_in:
-                edge['graphviz']['lhead'] = min(view['node_key_paths'][edge['in']])
-                edge['graphviz']['headclip'] = 'false'  # workaround for bad angle of the arrow head
+                edge['graphviz']['edge']['lhead'] = min(view['node_key_paths'][edge['in']])
+                edge['graphviz']['edge']['headclip'] = 'false'  # workaround for bad angle of the arrow head
 
 
             tail = ''

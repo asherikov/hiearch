@@ -1,0 +1,32 @@
+digraph scope_images {
+compound=true;
+subgraph scope_label_image {
+shape=box;
+fontname="Sans-Serif";
+fontsize=24;
+style="rounded,dashed";
+fontcolor="#2D3436";
+penwidth=0.5;
+margin=0;
+width=3.2;
+height=4;
+color=black;
+label=<<table cellspacing="6" border="0" cellborder="0" cellpadding="0"><tr><td fixedsize="true" width="48" height="48"><img src="simple-storage-service-s3.png" scale="true"/></td><td>Scope<br />Label Image</td></tr></table>>;
+cluster=true;
+"scope_label_image.scope_label_leaf" [shape=box, fontname="Sans-Serif", fontsize=24, style="rounded,filled", fillcolor="#E5F5FD", penwidth=2, color="#CCCCCC", margin=25, label="Scope Leaf"];
+}
+subgraph scope_image_attr {
+shape=box;
+fontname="Sans-Serif";
+fontsize=24;
+style="rounded,filled";
+fillcolor="#E5F5FD";
+penwidth=2;
+color="#CCCCCC";
+margin=25;
+image="cloudfront.png";
+label="Scope\nImage Attribute";
+cluster=true;
+"scope_image_attr.scope_image_leaf" [shape=box, fontname="Sans-Serif", fontsize=24, style="rounded,filled", fillcolor="#E5F5FD", penwidth=2, color="#CCCCCC", margin=25, label="Image Leaf"];
+}
+}

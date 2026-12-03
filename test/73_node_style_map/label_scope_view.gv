@@ -1,0 +1,9 @@
+digraph label_scope_view {
+compound=true;
+
+subgraph label_scope {
+label="S[Scope]";
+cluster=true;
+"label_scope.label_scope_child" [label="Scope child"];
+}
+}

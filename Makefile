@@ -22,8 +22,8 @@ test_generic:
 	cp ${TEST_DIR}/${TEST}/icon*.svg ${BUILD_DIR}/${TEST}/ || true
 	cd ${TEST_DIR}/${TEST}/; ${TEST_NOT} (find ./ -iname "*.yaml" -or -iname "*.dot" | xargs hiearch ${ARGS} -f ${FORMAT} -r ${DIAGRAMS_RESOURCES} -o ${BUILD_DIR}/${TEST})
 	# TODO awkward and fragile
-	find ${BUILD_DIR}/${TEST}/ -iname '*.gv' | sort | xargs --no-run-if-empty -I {} sh -c "sort {} | md5sum && basename '{}'" >> ${BUILD_DIR}/${TEST}/checksum.build
-	find ${TEST_DIR}/${TEST}/ -iname '*.gv' | sort | xargs --no-run-if-empty -I {} sh -c "sort {} | md5sum && basename '{}'" >> ${BUILD_DIR}/${TEST}/checksum.test
+	find ${BUILD_DIR}/${TEST}/ -iname '*.gv' | sort | xargs --no-run-if-empty -I {} sh -c "sort {} | sed '/^[[:space:]]*$$/d' | md5sum && basename '{}'" >> ${BUILD_DIR}/${TEST}/checksum.build
+	find ${TEST_DIR}/${TEST}/ -iname '*.gv' | sort | xargs --no-run-if-empty -I {} sh -c "sort {} | sed '/^[[:space:]]*$$/d' | md5sum && basename '{}'" >> ${BUILD_DIR}/${TEST}/checksum.test
 	${TEST_NOT} test -s "${BUILD_DIR}/${TEST}/checksum.build" && cmp ${BUILD_DIR}/${TEST}/checksum.build ${BUILD_DIR}/${TEST}/checksum.test
 	${TEST_NOT} (cd ${BUILD_DIR}/${TEST}/ && ls *.${FORMAT} && ls *.gv | sed 's/\.gv//' | xargs --no-run-if-empty -I {} test -f {}.${FORMAT})
 
@@ -64,6 +64,24 @@ test_generic:
 	# Test that selecting conflicting variants fails
 	! (cd ${TEST_DIR}/34_diagrams_style/; hiearch -s "hiearch_diagrams-0_vertical,hiearch_diagrams-1_horizontal" -o ${BUILD_DIR}/$@/variant_fail input.yaml)
 
+60_style_subsection_validation:
+	${MAKE} stderr_validation TEST=$@ LAUNCH_PREFIX=!
+
+71_deprecation_warnings:
+	${MAKE} stderr_validation TEST=$@ LAUNCH_PREFIX=
+
+stderr_validation:
+	@mkdir -p ${BUILD_DIR}/${TEST}
+	@set -e; \
+	for input in ${TEST_DIR}/${TEST}/*.yaml; do \
+		name=`basename $${input} .yaml`; \
+		mkdir -p ${BUILD_DIR}/${TEST}/$${name}; \
+		${LAUNCH_PREFIX} hiearch -f ${FORMAT} -o ${BUILD_DIR}/${TEST}/$${name} $${input} >${BUILD_DIR}/${TEST}/$${name}.stdout 2>${BUILD_DIR}/${TEST}/$${name}.stderr || exit 1; \
+		expected_file="${TEST_DIR}/${TEST}/$${name}.yaml.expected"; \
+		test -s "$${expected_file}"; \
+		grep -F -o -f "$${expected_file}" ${BUILD_DIR}/${TEST}/$${name}.stderr 2>/dev/null | cmp -s "$${expected_file}" -; \
+	done
+
 38_diagrams_horizontal:
 	${MAKE} test_generic TEST=$@ ARGS="-s "hiearch_diagrams-1_horizontal,diagrams_aws,diagrams_generic""
 
@@ -91,10 +109,18 @@ test:
 		42_scope_edges_bidir 44_scope_edges_deep 45_scope_edges_mixed \
 		46_scope_edges_direct 47_scope_edges_partial 48_scope_edges_nesting \
 		49_scope_edges_duplicate 50_edge_tags 52_edge_style_notag 53_autotag \
-		54_style_notag_intermediate 55_dot_input_quotes || (echo "Failure!" && false)
+		54_style_notag_intermediate 55_dot_input_quotes \
+		61_advanced_node_styles 62_edge_style_subsection 63_view_style_subsection \
+		65_state_machine_style_subsection 66_use_case_style_subsection \
+		67_diagrams_style_subsection 68_activity_diagram_style_subsection \
+		69_diagrams_node_modes 70_view_graphviz_scalar_group 72_label_format_icons \
+		73_node_style_map \
+		74_auto_color_coverage 75_formatted_node_labels 76_advanced_node_styles \
+		77_edge_style_subsection || (echo "Failure!" && false)
 	@${MAKE} TEST_NOT=! 04_node_cycle 05_style_cycle 19_style_notag_cycle \
 		20_mixed_style_cycle 24_expand_validation || (echo "Failure!" && false)
-	@${MAKE} 35_skill_install 36_list_styles 37_styles_selection 38_diagrams_horizontal || (echo "Failure!" && false)
+	@${MAKE} 35_skill_install 36_list_styles 37_styles_selection 38_diagrams_horizontal \
+		60_style_subsection_validation 71_deprecation_warnings || (echo "Failure!" && false)
 	@echo "Success!"
 
 clean:

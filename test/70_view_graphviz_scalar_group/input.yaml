@@ -1,0 +1,11 @@
+nodes:
+    - id: ["A", a]
+    - id: ["B", b]
+      scope: a
+views:
+    # a reserved name is a graphviz group only when it holds a mapping, a
+    # scalar under a reserved name is a graph setting of its own
+    - id: scalar_group
+      nodes: [a, b]
+      graphviz:
+          scope: box3d

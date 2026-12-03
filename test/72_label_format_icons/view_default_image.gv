@@ -1,0 +1,5 @@
+digraph view_default_image {
+compound=true;
+node [image="icon_duck.svg"];
+view_icon [label="View icon"];
+}

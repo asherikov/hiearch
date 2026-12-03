@@ -1,0 +1,5 @@
+digraph label_node_only {
+compound=true;
+
+label_node [label="N[Node]"];
+}

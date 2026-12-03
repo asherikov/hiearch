@@ -1,0 +1,6 @@
+digraph view_style_node {
+compound=true;
+scope_style [shape=box3d, style=filled, fillcolor=lightyellow, label=""];
+b [shape=box, style=filled, fillcolor=lightblue, color=red, label=B];
+a [shape=box, style=filled, fillcolor=lightblue, label=A];
+}

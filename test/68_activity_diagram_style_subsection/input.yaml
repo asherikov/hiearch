@@ -1,0 +1,127 @@
+# Document Management Process - UML Activity Diagram with Swimlanes
+# Based on https://www.uml-diagrams.org/activity-diagrams-examples.html
+# Swimlanes are implemented as scopes (cluster subgraphs in Graphviz)
+
+nodes:
+    - id: ["", start]
+      style:
+          node: hh_activity_initial
+          tags: false
+
+    # Author swimlane
+    - id: ["Author", author_lane]
+      style:
+          node: hh_activity_swimlane
+          tags: false
+    - id: ["Create Document", create_doc]
+      style:
+          node: hh_activity_action
+          tags: false
+      scope: author_lane
+    - id: ["Update Document", update_doc]
+      style:
+          node: hh_activity_action
+          tags: false
+      scope: author_lane
+
+    # Reviewer swimlane
+    - id: ["Reviewer", reviewer_lane]
+      style:
+          node: hh_activity_swimlane
+          tags: false
+    - id: ["Review Document", review_doc]
+      style:
+          node: hh_activity_action
+          tags: false
+      scope: reviewer_lane
+
+    # Approver swimlane
+    - id: ["Approver", approver_lane]
+      style:
+          node: hh_activity_swimlane
+          tags: false
+    - id: ["", approve_decision]
+      style:
+          node: hh_activity_decision
+          tags: false
+      scope: approver_lane
+
+    # Owner swimlane
+    - id: ["Owner", owner_lane]
+      style:
+          node: hh_activity_swimlane
+          tags: false
+    - id: ["Archive Document", archive_doc]
+      style:
+          node: hh_activity_action
+          tags: false
+      scope: owner_lane
+
+    # Time event: review deadline
+    - id: ["", review_deadline]
+      style:
+          node: hh_activity_time_event
+          tags: false
+
+    - id: ["", end1]
+      style:
+          node: hh_activity_final
+          tags: false
+
+    # Note
+    - id: ["Review must complete within 48h", deadline_note]
+      style:
+          node: hh_activity_note
+          tags: false
+
+edges:
+    - link: [start, create_doc]
+      style:
+          edge: hh_activity_edge
+          tags: false
+    - link: [create_doc, review_doc]
+      style:
+          edge: hh_activity_edge
+          tags: false
+      label: "submit"
+    - link: [review_doc, approve_decision]
+      style:
+          edge: hh_activity_edge
+          tags: false
+      label: "reviewed"
+    - link: [approve_decision, update_doc, approve_reject]
+      style:
+          edge: hh_activity_edge
+          tags: false
+      label: "rejected"
+    - link: [update_doc, review_doc]
+      style:
+          edge: hh_activity_edge
+          tags: false
+      label: "resubmit"
+    - link: [approve_decision, archive_doc, approve_accept]
+      style:
+          edge: hh_activity_edge
+          tags: false
+      label: "approved"
+    - link: [archive_doc, end1]
+      style:
+          edge: hh_activity_edge
+          tags: false
+    - link: [review_deadline, review_doc, deadline_trigger]
+      style:
+          edge: hh_activity_edge
+          tags: false
+      label: "T=48h"
+    - link: [deadline_note, review_doc, note_link]
+
+views:
+    - id: document_management
+      style: hh_activity_view
+      tags: ["default"]
+      neighbours: recursive_all
+
+    - id: activity_style_nodes
+      tags: ["hh_activity"]
+      edge_tags: ["hh_activity"]
+      style: hh_activity_view

@@ -95,7 +95,6 @@ views:
     - id: hh_use_case_view
       nodes: []
       graphviz:
-        graph:
-            rankdir: TB
-            style: "rounded, filled"
-            fillcolor: "#fafafa"
+          rankdir: TB
+          style: "rounded, filled"
+          fillcolor: "#fafafa"

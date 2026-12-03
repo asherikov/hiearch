@@ -1,0 +1,5 @@
+digraph label_both_only {
+compound=true;
+
+label_both [label="N[Both]"];
+}

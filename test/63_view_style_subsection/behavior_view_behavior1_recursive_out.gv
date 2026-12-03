@@ -1,0 +1,14 @@
+digraph behavior_view_behavior1_recursive_out {
+compound=true;
+
+behavior2 [label="Behavior 2"];
+subgraph behavior_view_behavior1_recursive_out_highlight_scope {
+shape=rectangle;
+color=red;
+penwidth=2;
+label="";
+cluster=true;
+"behavior_view_behavior1_recursive_out_highlight_scope.behavior1" [label="Behavior 1"];
+}
+"behavior_view_behavior1_recursive_out_highlight_scope.behavior1" -> behavior2;
+}

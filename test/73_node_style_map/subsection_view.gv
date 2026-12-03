@@ -1,0 +1,6 @@
+digraph subsection_view {
+bgcolor=coral;
+compound=true;
+
+a [label=A];
+}

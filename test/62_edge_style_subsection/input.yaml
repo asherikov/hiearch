@@ -1,0 +1,48 @@
+nodes:
+    - id: ["A", a]
+    - id: ["B", b]
+    - id: ["C", c]
+    - id: ["D", d]
+    - id: ["E", e]
+edges:
+    # a pure style edge with its own tags
+    - link: [a, b, style_edge]
+      tags: ["tag1"]
+      graphviz:
+        color: red
+    # tags of the style are inherited
+    - link: [b, c]
+      style:
+          edge: style_edge
+          tags: true
+    # tags of the style are not inherited, the edge keeps its own tags and is
+    # not automatically tagged with the style either
+    - link: [c, d]
+      style:
+          edge: style_edge
+          tags: false
+    # tags are inherited by default
+    - link: [d, e]
+      style:
+          edge: style_edge
+    # the plain style_notag shorthand is equivalent to a style
+    # subsection with tags disabled
+    - link: [e, a]
+      style_notag: style_edge
+      tags: ["tag2"]
+views:
+    - id: view_default
+      # no edge_tags -- include edges with default tag only
+    - id: view_all
+      edge_tags: ["tag1", "tag2", "default"]
+    - id: view_tag1
+      edge_tags: ["tag1"]
+      neighbours: direct
+    - id: view_tag2
+      edge_tags: ["tag2"]
+      neighbours: direct
+    # the edges inheriting the tags of style_edge are automatically tagged
+    # with it, the ones disabling tag inheritance are not
+    - id: view_style
+      edge_tags: ["hh:style:style_edge"]
+      neighbours: direct

@@ -1,0 +1,87 @@
+nodes:
+    - id: ["", choice1]
+      style:
+          node: hh_state_machine_choice
+          tags: false
+    - id: [state1, state1]
+      style:
+          node: hh_state_machine_regular
+          tags: false
+    - id: [state2, state2]
+      style:
+          node: hh_state_machine_regular
+          tags: false
+    - id: ["", fork1]
+      style:
+          node: hh_state_machine_junction
+          tags: false
+    - id: ["", join2]
+      style:
+          node: hh_state_machine_junction
+          tags: false
+    - id: ["", start]
+      style:
+          node: hh_state_machine_initial
+          tags: false
+    - id: ["", end1]
+      style:
+          node: hh_state_machine_final
+          tags: false
+    - id: ["", end2]
+      style:
+          node: hh_state_machine_final
+          tags: false
+edges:
+    - link: [start, choice1]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from start\nto choice"
+    - link: [choice1, fork1]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from choice\nto fork"
+    - link: [choice1, join2]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from choice\nto join"
+    - link: [choice1, end2]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from choice\nto end"
+    - link: [fork1, state1]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from fork\nto state"
+    - link: [fork1, state2]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from fork\nto state"
+    - link: [state2, join2]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from state\nto join"
+    - link: [state1, end1]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from state\nto end"
+    - link: [join2, end1]
+      style:
+          edge: hh_state_machine_edge
+          tags: false
+      label: "from join\nto end"
+views:
+    - id: state_machine_example
+      style: hh_state_machine_view
+      tags: ["default"]
+    - id: state_machine_style_nodes
+      tags: ["hh_state_machine"]
+      edge_tags: ["hh_state_machine"]
+      style: hh_state_machine_view

@@ -1,0 +1,9 @@
+digraph plain_format {
+compound=true;
+
+subgraph test1 {
+label="P[Test 1|node]";
+cluster=true;
+"test1.test2" [label="P[Test 2|node]"];
+}
+}

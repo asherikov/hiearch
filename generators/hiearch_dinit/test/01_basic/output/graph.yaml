@@ -2,7 +2,7 @@ edges:
 - link:
   - service2
   - service1
-  style: dinit_depends_on
+  style_notag: dinit_depends_on
 nodes:
 - id:
   - test/01_basic/services
@@ -11,14 +11,18 @@ nodes:
   - service1
   - service1
   scope: scope_test/01_basic/services
-  style_notag: dinit_process
+  style:
+    node: dinit_process
+    tags: false
 - id:
   - service2
   - service2
   scope: scope_test/01_basic/services
-  style_notag: dinit_process
+  style:
+    node: dinit_process
+    tags: false
 views:
 - id: dinit_service_all
-  style: dinit_service_view
+  style_notag: dinit_service_view
   tags:
   - default

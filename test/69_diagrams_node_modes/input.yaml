@@ -1,0 +1,19 @@
+nodes:
+    - id: ["Parent", parent]
+      style:
+          node: hh_diagrams_node
+          tags: false
+      substitutions:
+          resource_image: "generic/device/mobile.png"
+    - id: ["Child", child]
+      scope: parent
+      style:
+          node: hh_diagrams_node
+          tags: false
+      substitutions:
+          resource_image: "generic/device/tablet.png"
+views:
+    - id: node_mode
+      nodes: [parent]
+    - id: scope_mode
+      nodes: [parent, child]

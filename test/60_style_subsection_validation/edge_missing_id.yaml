@@ -1,0 +1,10 @@
+nodes:
+    - id: ["A", a]
+    - id: ["B", b]
+edges:
+    - link: [a, b]
+views:
+    - id: v
+      nodes: [a]
+      style:
+          edge: missing_edge_style

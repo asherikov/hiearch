@@ -1,0 +1,9 @@
+digraph label_both_view {
+compound=true;
+
+subgraph label_both {
+label="S[Both]";
+cluster=true;
+"label_both.label_both_child" [label="Both child"];
+}
+}

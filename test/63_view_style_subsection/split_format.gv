@@ -1,0 +1,9 @@
+digraph split_format {
+compound=true;
+node [shape=box];
+subgraph test1 {
+label="S[Test 1|scope]";
+cluster=true;
+"test1.test2" [label="V[Test 2|node]"];
+}
+}

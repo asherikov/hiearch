@@ -1,0 +1,9 @@
+digraph graph_format {
+compound=true;
+
+subgraph test1 {
+label="G[Test 1|graph]";
+cluster=true;
+"test1.test2" [label="G[Test 2|graph]"];
+}
+}

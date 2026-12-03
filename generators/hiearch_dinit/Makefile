@@ -55,6 +55,7 @@ test_05_chain_to:
 test_06_common_suffix:
 	hiearch_dinit -d ${TEST_DIR}/${NAME}/dir1_common ${TEST_DIR}/${NAME}/dir2_common -o ${BUILD_DIR}/${NAME}/graph.yaml
 
+
 venv: builddir
 	python3 -m venv ${BUILD_DIR}/venv
 

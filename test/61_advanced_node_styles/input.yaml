@@ -1,0 +1,178 @@
+nodes:
+    # style of the node visualization
+    - id: ["", style_node]
+      graphviz:
+          shape: box
+          style: filled
+          fillcolor: lightblue
+    # style of the scope visualization, inherits the node style, the own
+    # attributes take precedence over the inherited ones
+    - id: ["", style_scope]
+      style: style_node
+      graphviz:
+          shape: box3d
+          fillcolor: lightyellow
+    # styles seeding the auto colour per visualization, the node and its cluster
+    # get different colours
+    - id: ["", style_auto_node]
+      graphviz:
+          fillcolor: auto
+    - id: ["", style_auto_scope]
+      graphviz:
+          color: auto
+    # subsection on a style, referenced with a plain style below and with the
+    # node key of a subsection
+    - id: ["", style_sub]
+      style:
+          node: style_node
+          scope: style_scope
+          tags: true
+    # nodes using the styles, each has a child, so that it is visualized
+    # as a scope
+    - id: ["A", a]
+      style:
+          node: style_node
+          scope: style_scope
+          tags: true
+      scope: g
+    - id: ["A leaf", a_leaf]
+      scope: a
+    - id: ["B", b]
+      style:
+          node: style_node
+          scope: style_scope
+          tags: false
+      scope: g
+    - id: ["B leaf", b_leaf]
+      scope: b
+    # the plain style_notag shorthand inherits both visualizations
+    # of the referenced style without its tags
+    - id: ["C", c]
+      style_notag: style_sub
+      scope: g
+    - id: ["C leaf", c_leaf]
+      scope: c
+    # the scope key styles the scope visualization only
+    - id: ["D", d]
+      style:
+          scope: style_scope
+      scope: g
+    - id: ["D leaf", d_leaf]
+      scope: d
+    # the scope key styles the scope visualization only, tag inheritance is
+    # disabled, the autotags of the scope style are not added either
+    - id: ["J", j]
+      style:
+          scope: style_scope
+          tags: false
+      scope: g
+    - id: ["J leaf", j_leaf]
+      scope: j
+    # the scope key references a chained scope-only style, the scope style is
+    # resolved before the node inherits it, the result does not depend on the
+    # declaration order
+    - id: ["O", o]
+      style:
+          scope: style_scope_chained
+      scope: g
+    - id: ["O leaf", o_leaf]
+      scope: o
+    # the node key styles the node visualization, the scope visualization
+    # falls back to the node style, which applies to it as well
+    - id: ["K", k]
+      style:
+          node: style_node
+      scope: g
+    - id: ["K leaf", k_leaf]
+      scope: k
+    # the node key references a style distinguishing its two visualizations,
+    # the scope visualization falls back to the node style, the scope
+    # visualization of the referenced style applies to it as well
+    - id: ["M", m]
+      style:
+          node: style_sub
+      scope: g
+    - id: ["M leaf", m_leaf]
+      scope: m
+    # an omitted node key styles the scope visualization only, the node
+    # visualization keeps its own attributes, the node visualization of the
+    # referenced style is not transferred to it
+    - id: ["N", n]
+      style:
+          scope: style_sub
+      scope: g
+    - id: ["N leaf", n_leaf]
+      scope: n
+    # the auto colour is seeded with the style of the visualization, so the
+    # node and its cluster get different colours
+    - id: ["L", l]
+      style:
+          node: style_auto_node
+          scope: style_auto_scope
+      scope: g
+    - id: ["L leaf", l_leaf]
+      scope: l
+    # a plain style reference to a node with a subsection inherits both of its
+    # visualizations
+    - id: ["E", e]
+      style: style_sub
+      scope: g
+      # own attributes are applied on top of both visualizations
+      graphviz:
+          color: red
+    - id: ["E leaf", e_leaf]
+      scope: e
+    # a pure style node with its own tags
+    - id: ["", style_tagged]
+      tags: ["style_tagged_tag"]
+      graphviz:
+          shape: box
+          style: filled
+          fillcolor: grey
+    # a scope-only style referencing a style of its own, it is not resolved
+    # until the style it references is applied
+    - id: ["", style_scope_chained]
+      style:
+          scope: style_scope
+    # tags of the style are inherited
+    - id: ["H", h]
+      style: style_tagged
+    # tags of the style are not inherited, which is useful for dealing with pure
+    # style nodes; such a node is not automatically tagged with the style it
+    # references either, the same holds for the style_notag shorthand
+    - id: ["I", i]
+      style:
+          node: style_tagged
+          tags: false
+    - id: ["G", g]
+
+edges:
+    - link: [a, b]
+    - link: [b, c]
+    - link: [c, d]
+    - link: [d, e]
+    - link: [a, a_leaf]
+
+views:
+    # children are not included, the nodes are visualized as nodes
+    - id: view_leaves
+      nodes: [a, b, c, d, e]
+    # the same holds for nodes without edges between them
+    - id: view_leaves_isolated
+      nodes: [k, l, m, n]
+    # A, D, E, K, M, N, O, style_scope and style_sub are automatically tagged
+    # with style_node, B, C and J disable tag inheritance of their subsections
+    # and are not tagged
+    - id: view_style_node
+      tags: ["hh:style:style_node"]
+    # A, D, E, M, N, O and style_sub are automatically tagged with the scope
+    # style, B, C and J are not
+    - id: view_style_scope
+      tags: ["hh:style:style_scope"]
+    # E, M and N are tagged with style_sub
+    - id: view_style_sub
+      tags: ["hh:style:style_sub"]
+    # H inherits the tag of style_tagged and is automatically tagged with it,
+    # I does neither, its subsection disables tag inheritance
+    - id: view_style_tagged
+      tags: ["style_tagged_tag", "hh:style:style_tagged"]

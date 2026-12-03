@@ -27,7 +27,8 @@ default: dict = {
     'nodes': None,
     'neighbours': Neighbours.EXPLICIT,
     'graphviz': {},
-    'style': None,
+    'substitutions': {'node': {}, 'scope': {}},
+    'style': {'node': None, 'scope': None, 'edge': None, 'view': None},
     'tags': set(),
     'edge_tags': set(),
     'edges': {},
@@ -294,7 +295,7 @@ def build_tree(view, nodes, edges):
                 new_edge = copy.deepcopy(hh_edge.default)
                 new_edge['tags'] = promoted_tags
                 new_edge['label'] = ['', f'({edge_count})', '']
-                new_edge['graphviz']['label_format'] = ['{label}', '{label}', '{label}']
+                new_edge['graphviz']['edge']['hh_label_format'] = ['{label}', '{label}', '{label}']
 
             new_edge['out'] = a_node
             new_edge['in'] = b_node
@@ -367,17 +368,22 @@ def _expand_views(views, nodes, edges):
             for node_id in view['nodes']:
                 new_view_id = f"{view_id}_{node_id}_{expand_type}"
                 highlight_scope_id = f"{new_view_id}_highlight_scope"
+                highlight_attrs = {
+                    'shape': 'rectangle',
+                    'color': 'red',
+                    'penwidth': '2',
+                    'label': '',
+                    'hh_label_format': '{label}',
+                }
 
-                nodes[highlight_scope_id] = util.merge_styles(
+                nodes[highlight_scope_id] = hh_node.merge_styles(
                         hh_node.default,
                         {
                             'id': highlight_scope_id,
                             'label': '',
                             'graphviz': {
-                                'shape': 'rectangle',
-                                'color': 'red',
-                                'penwidth': '2',
-                                'label': '',
+                                'node': dict(highlight_attrs),
+                                'scope': dict(highlight_attrs),
                             },
                             'in': set(),
                             'out': set(),
@@ -401,10 +407,42 @@ def _expand_views(views, nodes, edges):
     views.entities.update(additional_views)
 
 
+def check_style_subsection(views, nodes, edges):
+    """Check that the styles referenced by view style subsections exist.
+
+    The 'view' key references view styles, 'node' and 'scope' reference node
+    styles and 'edge' references edge styles.
+    """
+    for view in views.styled:
+        subsection = view.get('style')
+        if not isinstance(subsection, dict):
+            continue
+        for key, style_id in subsection.items():
+            if style_id is None:
+                continue
+            if 'view' == key:
+                if style_id not in views.entities:
+                    raise RuntimeError(f'View {view["id"]} style subsection references missing view id: {style_id}')
+            elif key in ('node', 'scope'):
+                if style_id in views.entities:
+                    raise RuntimeError(
+                        f'View {view["id"]} style subsection references a view style as a node style: {style_id}')
+                if style_id not in nodes:
+                    raise RuntimeError(f'View {view["id"]} style subsection references missing node id: {style_id}')
+            elif 'edge' == key:
+                if style_id in views.entities:
+                    raise RuntimeError(
+                        f'View {view["id"]} style subsection references a view style as an edge style: {style_id}')
+                if style_id not in edges:
+                    raise RuntimeError(f'View {view["id"]} style subsection references missing edge id: {style_id}')
+
+
 def postprocess(views, nodes, edges):
     """Post-process views after parsing."""
     util.check_key_existence(views.must_exist, views.entities, 'view')
-    util.apply_styles(views.styled, views.entities, is_view=True)
+    check_style_subsection(views, nodes, edges)
+    util.apply_styles(
+        views.styled, views.entities, is_view=True, style_merger=merge_styles, node_entities=nodes, edge_entities=edges)
 
     _resolve_view_nodes(views, nodes)
 
@@ -417,6 +455,128 @@ def postprocess(views, nodes, edges):
     _expand_views(views, nodes, edges)
 
 
+def normalize_style(view):
+    """Normalize style specification of a view in place.
+
+    'style' accepts either a style id or a subsection with 'node', 'scope',
+    'edge' and 'view' keys. The subsection is normalized into a mapping of a
+    style id per graphviz group of the view: 'node' and 'scope' reference node
+    styles, 'edge' references edge styles and 'view' references view styles.
+    An omitted 'scope' key falls back to the style referenced by 'node', the
+    node style applies to the scope group of the view as well, an omitted
+    'node' key contributes nothing to the node group.
+    """
+    subsection = util.style_subsection(view, 'View', ['node', 'scope', 'edge', 'view'], None)
+    if subsection is None:
+        style = view.pop('style', None)
+        view['style'] = {
+            'node': None,
+            'scope': None,
+            'edge': None,
+            'view': style,
+        }
+        return False
+    spec, _ = subsection
+
+    node_style = spec.get('node')
+    scope_style = spec.get('scope')
+    view['style'] = {
+        'node': node_style,
+        'scope': node_style if scope_style is None else scope_style,
+        'edge': spec.get('edge'),
+        'view': spec.get('view'),
+    }
+    return True
+
+
+def normalize_graphviz(view, style_subsection):
+    """Normalize the graphviz section of a view in place.
+
+    The graphviz section of a view declares graph settings, flat label formats
+    are not supported. The deprecated node group accepts node_label_format and
+    scope_label_format and normalizes them into node and scope defaults;
+    hh_label_format is not supported there. The graph, scope and edge groups do
+    not support label formats. The subsections grouping the settings per
+    graphviz group are deprecated, they cannot be combined with the flat
+    settings nor with a style subsection. A reserved name is a group only when
+    it holds a mapping, otherwise it is a graph setting of its own.
+    """
+    graphviz = view.get('graphviz')
+    if not isinstance(graphviz, dict):
+        return
+    graphviz = copy.deepcopy(graphviz)
+    view['graphviz'] = graphviz
+
+    groups = {
+        key: value
+        for key, value in graphviz.items()
+        if key in util.view_graphviz_groups and isinstance(value, dict)
+    }
+    flat = {key: value for key, value in graphviz.items() if key not in groups}
+
+    if groups and style_subsection:
+        raise RuntimeError(
+            f'View {view["id"]} cannot combine a style subsection with deprecated subsections: {sorted(groups)}')
+
+    if not flat:
+        graph_attrs = graphviz.get('graph')
+        if isinstance(graph_attrs, dict):
+            graph_formats = sorted(key for key in util.label_format_keys if key in graph_attrs)
+            if graph_formats:
+                raise RuntimeError(
+                    f'View {view["id"]} graphviz.graph does not support label formats: {graph_formats}')
+
+        defaults = {}
+        node_attrs = graphviz.get('node')
+        if isinstance(node_attrs, dict):
+            node_attrs.pop('hh_label_format', None)
+            for key in ('node_label_format', 'scope_label_format'):
+                if key in node_attrs:
+                    defaults[key] = node_attrs.pop(key)
+
+        scope_attrs = graphviz.get('scope')
+        if isinstance(scope_attrs, dict):
+            for key in util.label_format_keys:
+                scope_attrs.pop(key, None)
+
+        edge_attrs = graphviz.get('edge')
+        if isinstance(edge_attrs, dict):
+            for key in util.label_format_keys:
+                edge_attrs.pop(key, None)
+
+        if defaults:
+            graphviz.setdefault('node', {})['hh_label_format'] = defaults.get('node_label_format', '{label}')
+            graphviz.setdefault('scope', {})['hh_label_format'] = defaults.get('scope_label_format', '{label}')
+        for group in util.view_graphviz_groups:
+            if group in graphviz and not graphviz[group]:
+                graphviz.pop(group)
+        return
+
+    if groups:
+        raise RuntimeError(
+            f'View {view["id"]} cannot combine flat graphviz settings with deprecated subsections: {sorted(groups)}')
+
+    label_formats = sorted(key for key in flat if key in util.label_format_keys)
+    if label_formats:
+        raise RuntimeError(
+            f'View {view["id"]} graphviz section does not support label formats: {label_formats}')
+
+    view['graphviz'] = {'graph': flat}
+
+
+def merge_styles(secondary, primary, with_tags=True):
+    if 'graphviz' in secondary:
+        if 'substitutions' in secondary:
+            util.merge_dict_by_key(secondary, primary, 'substitutions')
+
+        primary_graphviz = primary.setdefault('graphviz', {})
+        for group in util.view_graphviz_groups:
+            if group in secondary['graphviz']:
+                util.merge_dict_by_key(secondary['graphviz'], primary_graphviz, group)
+
+    return util.merge_style_result(secondary, primary, with_tags)
+
+
 def parse(yaml_views, views, must_exist_nodes):
     """Parse YAML view definitions and populate the views structure."""
     for view in yaml_views:
@@ -425,13 +585,23 @@ def parse(yaml_views, views, must_exist_nodes):
         if key in views.entities.keys():
             raise RuntimeError(f'Duplicate view id: {key}')
 
-        if 'style' in view:
-            views.must_exist.add(view['style'])
-            views.styled.append(view)
+        style_subsection = normalize_style(view)
+        normalize_graphviz(view, style_subsection)
 
-            views.entities[key] = view
+        substitutions = view.get('substitutions')
+        if substitutions is None:
+            view['substitutions'] = {'node': {}, 'scope': {}}
         else:
-            views.entities[key] = util.merge_styles(default, view, is_view=True)
+            view['substitutions'] = {
+                'node': dict(substitutions),
+                'scope': dict(substitutions),
+            }
+
+        views.entities[key] = merge_styles(default, view)
+        if util.has_style(view):
+            # the styles of the subsection are merged into the defaults of the
+            # view by apply_styles()
+            views.styled.append(view)
 
         if 'nodes' in view:
             for node in view['nodes']:

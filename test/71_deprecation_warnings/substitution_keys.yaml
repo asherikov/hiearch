@@ -1,0 +1,15 @@
+nodes:
+    - id: ["", substitution_style]
+      substitutions:
+          label_format: "!"
+          node_label_format: "#"
+          scope_label_format: "?"
+      graphviz:
+          hh_label_format: '{label}{label_format}{node_label_format}{scope_label_format}'
+    - id: ["A", a]
+      style: substitution_style
+      graphviz:
+          node_label_format: 'N[{label}]'
+views:
+    - id: v
+      nodes: [a]
