@@ -50,65 +50,85 @@ nodes:
         style: "rounded,filled"
         fillcolor: white
         peripheries: "1"
+    # a pure style carrying the label format of the expanded view, the format
+    # becomes the node default of a view referencing the style
+    - id: ["", dinit_service_expanded_node]
+      tags: ["dinit_service"]
+      graphviz:
+        hh_label_format: '<<table border="0" cellspacing="1" cellpadding="0" title="{id}"><tr><td colspan="3">{label}</td></tr><tr><td href="{expanded_from}_{id}_recursive_in.svg"><font point-size="8">in</font></td><td href="{expanded_from}.svg"><font point-size="8">top</font></td><td href="{expanded_from}_{id}_recursive_out.svg"><font point-size="8">out</font></td></tr></table>>'
 
 # Define edge styles for different dependency types
 edges:
-    # Standard dependency: solid arrow
+    # Standard dependency: solid arrow, red (requires service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_depends_on]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: normal
         style: solid
-        color: black
-    # Milestone dependency: solid arrow with dot
+        color: red
+    # Milestone dependency: solid arrow with dot, black (doesn't require service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_depends_ms]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: dot
         style: solid
         color: black
-    # Waits-for dependency: arrow with diamond head
+    # Waits-for dependency: arrow with diamond head, red (requires service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_waits_for]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: diamond
         style: solid
-        color: black
-    # After dependency (ordering): arrow with tee head
+        color: red
+    # After dependency (ordering): arrow with tee head, black (doesn't require service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_after]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: tee
         style: solid
         color: black
-    # Parametrized dependency: dashed arrow
+    # Chain-to dependency: standard arrow head, blue (doesn't require service to run)
+    - link: [dinit_unknown, dinit_unknown, dinit_chain_to]
+      tags: ["dinit_service"]
+      graphviz:
+        arrowhead: normal
+        style: solid
+        color: blue
+    # Parametrized dependency: dashed arrow, red (requires service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_parametrized_depends_on]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: normal
         style: dashed
-        color: black
-    # Parametrized milestone dependency: dashed arrow with dot
+        color: red
+    # Parametrized milestone dependency: dashed arrow with dot, black (doesn't require service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_parametrized_depends_ms]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: dot
         style: dashed
         color: black
-    # Parametrized waits-for dependency: dashed arrow with diamond head
+    # Parametrized waits-for dependency: dashed arrow with diamond head, red (requires service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_parametrized_waits_for]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: diamond
         style: dashed
-        color: black
-    # Parametrized after dependency (ordering): dashed arrow with tee head
+        color: red
+    # Parametrized after dependency (ordering): dashed arrow with tee head, black (doesn't require service to run)
     - link: [dinit_unknown, dinit_unknown, dinit_parametrized_after]
       tags: ["dinit_service"]
       graphviz:
         arrowhead: tee
         style: dashed
         color: black
+    # Parametrized chain-to dependency: dashed arrow with standard head, blue (doesn't require service to run)
+    - link: [dinit_unknown, dinit_unknown, dinit_parametrized_chain_to]
+      tags: ["dinit_service"]
+      graphviz:
+        arrowhead: normal
+        style: dashed
+        color: blue
 
 # Define view styles
 views:
@@ -119,6 +139,5 @@ views:
     - id: dinit_service_expanded_view
       nodes: []
       expand: [recursive_in, recursive_out]
-      graphviz:
-          node:
-              node_label_format: '<<table border="0" cellspacing="1" cellpadding="0" title="{id}"><tr><td colspan="3">{label}</td></tr><tr><td href="{expanded_from}_{id}_recursive_in.svg"><font point-size="8">in</font></td><td href="{expanded_from}.svg"><font point-size="8">top</font></td><td href="{expanded_from}_{id}_recursive_out.svg"><font point-size="8">out</font></td></tr></table>>'
+      style:
+          node: dinit_service_expanded_node

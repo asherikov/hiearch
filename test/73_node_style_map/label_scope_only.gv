@@ -1,0 +1,5 @@
+digraph label_scope_only {
+compound=true;
+
+label_scope [label=Scope];
+}

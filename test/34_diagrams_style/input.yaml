@@ -37,7 +37,7 @@ nodes:
     - id: ["AWS\nCompute", aws_compute]
       style_notag: hh_diagrams_scope
     - id: ["AWS\nStorage", aws_storage]
-      style_notag: hh_diagrams_scope_icon
+      style_notag: hh_diagrams_node
       substitutions:
           resource_image: "aws/storage/simple-storage-service-s3.png"
 

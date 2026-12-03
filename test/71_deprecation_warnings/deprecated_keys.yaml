@@ -1,0 +1,30 @@
+nodes:
+    - id: ["", style_node]
+      graphviz:
+          style: filled
+    - id: ["A", a]
+      style_notag: style_node
+      graphviz:
+          node_label_format: 'N[{label}]'
+          scope_label_format: 'S[{label}]'
+    - id: ["B", b]
+edges:
+    - link: [a, b, style_edge]
+      graphviz:
+          color: red
+    - link: [a, b]
+      style_notag: style_edge
+      graphviz:
+          label_format: 'E[{label}]'
+views:
+    - id: v
+      nodes: [a, b]
+      graphviz:
+          graph:
+              rankdir: LR
+          node:
+              style: filled
+          scope:
+              style: filled
+          edge:
+              color: red

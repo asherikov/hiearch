@@ -1,0 +1,21 @@
+digraph view_scopes {
+compound=true;
+
+subgraph c {
+label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="2"><tr><td><img src="icon_casa.svg" scale="true"/></td><td>Scope: C</td></tr></table>>;
+cluster=true;
+"c.c_leaf" [label="C leaf"];
+}
+subgraph b {
+label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="2"><tr><td><img src="icon_casa.svg" scale="true"/></td><td>B</td></tr></table>>;
+cluster=true;
+"b.b_leaf" [label="B leaf"];
+}
+subgraph a {
+label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="2"><tr><td><img src="icon_duck.svg" scale="true"/></td><td>A</td></tr></table>>;
+cluster=true;
+"a.a_leaf" [label="A leaf"];
+}
+"a.a_leaf" -> "b.b_leaf" [ltail=a, tailclip=false, lhead=b, headclip=false];
+"b.b_leaf" -> "c.c_leaf" [ltail=b, tailclip=false, lhead=c, headclip=false];
+}

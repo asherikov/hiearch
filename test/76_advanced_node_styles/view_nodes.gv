@@ -1,0 +1,5 @@
+digraph view_nodes {
+compound=true;
+b [shape=box, style=filled, fillcolor=lightblue, color=red, label=B];
+a [shape=box, style=filled, fillcolor=lightblue, label=A];
+}

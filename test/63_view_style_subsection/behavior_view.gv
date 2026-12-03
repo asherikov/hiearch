@@ -1,0 +1,7 @@
+digraph behavior_view {
+compound=true;
+
+behavior2 [label="Behavior 2"];
+behavior1 [label="Behavior 1"];
+behavior1 -> behavior2;
+}

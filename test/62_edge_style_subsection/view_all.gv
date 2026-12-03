@@ -1,0 +1,13 @@
+digraph view_all {
+compound=true;
+e [label=E];
+d [label=D];
+c [label=C];
+b [label=B];
+a [label=A];
+b -> c [color=red];
+c -> d [color=red];
+d -> e [color=red];
+e -> a [color=red];
+a -> b [color=red];
+}

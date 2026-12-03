@@ -1,0 +1,11 @@
+shared: &shared
+    graphviz:
+        node:
+            style: filled
+nodes:
+    - id: ["A", a]
+      extra: *shared
+views:
+    - id: v
+      nodes: [a]
+      extra: *shared

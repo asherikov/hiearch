@@ -1,0 +1,12 @@
+digraph view_style_scope {
+compound=true;
+style_sub [shape=box, style=filled, fillcolor=lightblue, label=""];
+style_scope_chained [label=""];
+o [label=O];
+n [label=N];
+m [shape=box, style=filled, fillcolor=lightblue, label=M];
+e [shape=box, style=filled, fillcolor=lightblue, color=red, label=E];
+d [label=D];
+a [shape=box, style=filled, fillcolor=lightblue, label=A];
+d -> e;
+}

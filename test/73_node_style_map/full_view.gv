@@ -1,0 +1,9 @@
+digraph full_view {
+bgcolor=coral;
+compound=true;
+
+edge [color=red];
+b [label=B];
+a [label=A];
+a -> b [color=blue];
+}

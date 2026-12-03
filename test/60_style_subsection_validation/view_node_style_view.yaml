@@ -1,0 +1,9 @@
+nodes:
+    - id: ["A", a]
+views:
+    - id: style_view
+      nodes: []
+    - id: v
+      nodes: [a]
+      style:
+          node: style_view

@@ -1,0 +1,14 @@
+nodes:
+    - id: ["Test 1", test1]
+    - id: ["Test 2", test2]
+      scope: test1
+views:
+    - id: mixed
+      nodes: [test1, test2]
+      graphviz:
+          style: filled
+          bgcolor: lightblue
+          graph:
+              bgcolor: coral
+          node:
+              fontsize: "24"

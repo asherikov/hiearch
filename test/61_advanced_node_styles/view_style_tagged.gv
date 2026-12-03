@@ -1,0 +1,5 @@
+digraph view_style_tagged {
+compound=true;
+style_tagged [shape=box, style=filled, fillcolor=grey, label=""];
+h [shape=box, style=filled, fillcolor=grey, label=H];
+}

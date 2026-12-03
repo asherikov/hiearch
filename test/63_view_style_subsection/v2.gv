@@ -1,0 +1,11 @@
+digraph v2 {
+rankdir=LR;
+bgcolor=coral;
+compound=true;
+
+subgraph test1 {
+label="Test 1";
+cluster=true;
+"test1.test2" [label="Test 2"];
+}
+}

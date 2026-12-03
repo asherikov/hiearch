@@ -1,0 +1,7 @@
+nodes:
+    - id: ["A", a]
+    - id: ["B", b]
+edges:
+    - link: [a, b]
+      style:
+          tags: false

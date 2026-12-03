@@ -1,0 +1,117 @@
+nodes:
+    - id: ["", base]
+    - id: ["", scope_style]
+      graphviz:
+          color: green
+    - id: ["", scope_middle]
+      style:
+          node: base
+          scope: scope_style
+    - id: ["", scope_outer]
+      style:
+          node: scope_middle
+    - id: ["Deep", deep]
+      style:
+          node: scope_outer
+    - id: ["A", a]
+      style: base
+      tags: [base_view_tag]
+    - id: ["B", b]
+      style:
+          node: base
+    - id: ["C", c]
+      style:
+          scope: base
+    - id: ["D", d]
+    - id: ["", label_style]
+      graphviz:
+          hh_label_format: 'G[{label}]'
+    - id: ["Node", label_node]
+      graphviz:
+          node_label_format: 'N[{label}]'
+    - id: ["Scope", label_scope]
+      graphviz:
+          scope_label_format: 'S[{label}]'
+    - id: ["Both", label_both]
+      style: label_style
+      graphviz:
+          node_label_format: 'N[{label}]'
+          scope_label_format: 'S[{label}]'
+    - id: ["Node child", label_node_child]
+      scope: label_node
+    - id: ["Scope child", label_scope_child]
+      scope: label_scope
+    - id: ["Both child", label_both_child]
+      scope: label_both
+    - id: ["", substitution_node_style]
+      substitutions:
+          inherited: node
+    - id: ["", substitution_scope_style]
+      substitutions:
+          inherited: scope
+    - id: ["Substitutions", substitutions]
+      style:
+          node: substitution_node_style
+          scope: substitution_scope_style
+      substitutions:
+          own: value
+edges:
+    - link: [a, b, base_edge]
+      substitutions:
+          inherited: edge
+      graphviz:
+          color: red
+    - link: [b, c]
+      style: base_edge
+    - link: [c, d]
+      style:
+          edge: base_edge
+    - link: [a, c, notag_edge]
+      style_notag: base_edge
+    - link: [d, a]
+    - link: [a, b, selected_edge]
+      tags: [selected]
+      graphviz:
+          color: blue
+views:
+    - id: v
+      nodes: [a, b, c, d]
+    - id: base_view
+      tags: [base_view_tag]
+      edge_tags: [selected]
+      graphviz:
+          bgcolor: coral
+    - id: subsection_view
+      style:
+          view: base_view
+    - id: chained_view
+      style:
+          view: subsection_view
+    - id: plain_view
+      nodes: [a]
+      style: base_view
+    - id: label_view
+      nodes: []
+      graphviz:
+          node:
+              node_label_format: 'VN[{label}]'
+              scope_label_format: 'VS[{label}]'
+    - id: label_node_only
+      nodes: [label_node]
+    - id: label_scope_only
+      nodes: [label_scope]
+    - id: label_both_only
+      nodes: [label_both]
+    - id: label_node_view
+      nodes: [label_node, label_node_child]
+    - id: label_scope_view
+      nodes: [label_scope, label_scope_child]
+    - id: label_both_view
+      nodes: [label_both, label_both_child]
+    - id: full_view
+      nodes: [a, b]
+      style:
+          node: base
+          scope: base
+          edge: base_edge
+          view: base_view

@@ -1,0 +1,11 @@
+digraph view_tag1 {
+compound=true;
+e [label=E];
+d [label=D];
+c [label=C];
+b [label=B];
+a [label=A];
+b -> c [color=red];
+d -> e [color=red];
+a -> b [color=red];
+}

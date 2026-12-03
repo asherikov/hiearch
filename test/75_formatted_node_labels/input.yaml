@@ -1,0 +1,23 @@
+nodes:
+    - id: ["A", a]
+      substitutions: {suffix: "!"}
+      graphviz:
+          shape: box
+          style: filled
+          fillcolor: lightblue
+          hh_label_format: '<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td>{label}{suffix}</td><td>{id}</td></tr></table>>'
+    - id: ["A leaf", a_leaf]
+      scope: a
+    - id: ["B", b]
+      substitutions: {suffix: "?"}
+      graphviz:
+          shape: box
+          style: filled
+          fillcolor: lightyellow
+          hh_label_format: '<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td>OWN</td><td>{label}{suffix}</td><td>{id}</td></tr></table>>'
+
+views:
+    - id: view_nodes
+      nodes: [a, b]
+    - id: view_scopes
+      nodes: [a, b, a_leaf]

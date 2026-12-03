@@ -1,0 +1,9 @@
+digraph label_node_view {
+compound=true;
+
+subgraph label_node {
+label="Node";
+cluster=true;
+"label_node.label_node_child" [label="Node child"];
+}
+}

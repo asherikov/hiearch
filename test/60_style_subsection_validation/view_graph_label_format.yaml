@@ -1,0 +1,8 @@
+nodes:
+    - id: ["A", a]
+views:
+    - id: v
+      nodes: [a]
+      graphviz:
+          graph:
+              hh_label_format: 'G[{label}]'

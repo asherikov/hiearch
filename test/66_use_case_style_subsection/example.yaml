@@ -1,0 +1,90 @@
+nodes:
+    # Actors
+    - id: ["User", user]
+      style:
+          node: hh_use_case_actor
+          tags: false
+    - id: ["Admin", admin]
+      style:
+          node: hh_use_case_actor
+          tags: false
+    # System boundary
+    - id: ["Login System", system_boundary]
+      style:
+          node: hh_use_case_system_boundary
+          tags: false
+    # Use cases
+    - id: ["Login", login]
+      style:
+          node: hh_use_case_case
+          tags: false
+      scope: system_boundary
+    - id: ["Logout", logout]
+      style:
+          node: hh_use_case_case
+          tags: false
+      scope: system_boundary
+    - id: ["Reset Password", reset_password]
+      style:
+          node: hh_use_case_case
+          tags: false
+      scope: system_boundary
+    - id: ["Register", register]
+      style:
+          node: hh_use_case_case
+          tags: false
+      scope: system_boundary
+    - id: ["Validate Credentials", validate_credentials]
+      style:
+          node: hh_use_case_case
+          tags: false
+      scope: system_boundary
+    # Additional use case for extend example
+    - id: ["2FA Authentication", two_factor_auth]
+      style:
+          node: hh_use_case_case
+          tags: false
+      scope: system_boundary
+edges:
+    # Actor associations with use cases
+    - link: [user, login]
+      style:
+          edge: hh_use_case_association
+          tags: false
+    - link: [user, logout]
+      style:
+          edge: hh_use_case_association
+          tags: false
+    - link: [user, reset_password]
+      style:
+          edge: hh_use_case_association
+          tags: false
+    - link: [user, register]
+      style:
+          edge: hh_use_case_association
+          tags: false
+    # Admin associations
+    - link: [admin, reset_password]
+      style:
+          edge: hh_use_case_association
+          tags: false
+    # Include relationships
+    - link: [login, validate_credentials]
+      style:
+          edge: hh_use_case_include
+          tags: false
+    # Extend relationships
+    - link: [two_factor_auth, login]
+      style:
+          edge: hh_use_case_extend
+          tags: false
+views:
+    # Main use case diagram
+    - id: use_case_example
+      style: hh_use_case_view
+      tags: ["default"]
+    # Show all use case style nodes
+    - id: use_case_style_nodes
+      tags: ["hh_use_case"]
+      edge_tags: ["hh_use_case"]
+      style: hh_use_case_view

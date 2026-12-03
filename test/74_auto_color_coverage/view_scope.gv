@@ -1,0 +1,13 @@
+digraph view_scope {
+compound=true;
+subgraph scope {
+fillcolor="#8c3f66";
+color="#393480";
+bgcolor="#a809c7";
+fontcolor="#c616b0";
+style=filled;
+label=Scope;
+cluster=true;
+"scope.child" [shape=box, label=Child];
+}
+}

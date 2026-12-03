@@ -1,0 +1,5 @@
+digraph precedence_node {
+compound=true;
+
+own [label="F[Own|node]"];
+}

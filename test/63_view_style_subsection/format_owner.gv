@@ -1,0 +1,5 @@
+digraph format_owner {
+compound=true;
+
+test1 [label="F[Test 1|style]"];
+}

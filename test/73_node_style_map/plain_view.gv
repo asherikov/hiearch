@@ -1,0 +1,6 @@
+digraph plain_view {
+bgcolor=coral;
+compound=true;
+
+a [label=A];
+}

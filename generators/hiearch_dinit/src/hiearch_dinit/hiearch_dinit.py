@@ -568,7 +568,7 @@ def generate_hiearch_format(nodes, edges, target_services=None, scopes=None):
             scope_node = {
                 'id': [scope_label, f"scope_{scope_label}"],  # [label, unique id] for scope
             }
-            # Don't add style_notag for scope nodes to avoid using hh_dinit_scope
+            # Don't reference a style for scope nodes to avoid using hh_dinit_scope
             hiearch_data['nodes'].append(scope_node)
 
     # Add nodes with styles based on service type
@@ -589,7 +589,7 @@ def generate_hiearch_format(nodes, edges, target_services=None, scopes=None):
         node_dict = {
             'id': [display_name, service_name],  # [label, unique id] - label shows @ if parametric,
                                                  # id stays the same
-            'style_notag': style
+            'style': {'node': style, 'tags': False}
         }
 
         # Associate service with its scope if scopes are provided
@@ -612,7 +612,7 @@ def generate_hiearch_format(nodes, edges, target_services=None, scopes=None):
         edge_style = get_edge_style_for_dependency_type(dep_type)
         edge_dict = {
             'link': [source, target],  # Use actual node IDs, not display names
-            'style': edge_style
+            'style_notag': edge_style
         }
 
         # Add parameter label if it exists (for parametrized dependencies)

@@ -1,0 +1,11 @@
+digraph plain_deprecated {
+rankdir=LR;
+bgcolor=coral;
+compound=true;
+node [fontsize=12];
+subgraph test1 {
+label="Test 1";
+cluster=true;
+"test1.test2" [label="Test 2"];
+}
+}
