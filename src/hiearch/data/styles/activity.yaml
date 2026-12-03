@@ -105,15 +105,25 @@ nodes:
         height: "0.4"
         fixedsize: "true"
         label: ""
+
+    # label format of the scope visualization of a swimlane, its node
+    # visualization uses the plain label
+    - id: ["", hh_activity_swimlane_mode_scope]
+      tags: []
+      style: hh_activity_node
+      graphviz:
+        hh_label_format: '<<table border="0" cellborder="0" cellspacing="0" cellpadding="4"><tr><td border="1" sides="b" align="left"><b>{label}</b></td></tr></table>>'
     - id: ["", hh_activity_swimlane]
       tags: ["hh_activity"]
-      style: hh_activity_node
+      style:
+          node: hh_activity_node
+          scope: hh_activity_swimlane_mode_scope
+          tags: true
       graphviz:
         shape: rectangle
         style: filled
         fillcolor: white
         margin: "12"
-        scope_label_format: '<<table border="0" cellborder="0" cellspacing="0" cellpadding="4"><tr><td border="1" sides="b" align="left"><b>{label}</b></td></tr></table>>'
     - id: ["", hh_activity_decision_helper]
       tags: ["hh_activity"]
       style: hh_activity_node
@@ -141,9 +151,8 @@ views:
     - id: hh_activity_view
       nodes: []
       graphviz:
-        graph:
-            rankdir: TB
-            style: "rounded, filled"
-            fillcolor: "#fafafa"
-            newrank: "true"
-            clusterrank: "global"
+          rankdir: TB
+          style: "rounded, filled"
+          fillcolor: "#fafafa"
+          newrank: "true"
+          clusterrank: "global"

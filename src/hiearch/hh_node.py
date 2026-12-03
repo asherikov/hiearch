@@ -9,11 +9,10 @@ from . import util
 default: dict = {
     'id': ['', ''],
     'scope': None,
-    'style': None,
-    'style_notag': None,
-    'graphviz': {},
+    'style': {'node': None, 'scope': None},
+    'graphviz': {'node': {}, 'scope': {}},
     'tags': {'default'},
-    'substitutions': {},
+    'substitutions': {'node': {}, 'scope': {}},
     # overriden
     'label': '',
     'in': [],
@@ -33,10 +32,42 @@ def gather(prop, node, must_exist_nodes):
     return False
 
 
+def add_style_tags(node, entities):
+    """Add automatically generated style tags of both visualizations."""
+    if not node.get('style_tags', True):
+        return
+    for key in ['node', 'scope']:
+        style = util.referenced_style(node, key)
+        if style is None:
+            continue
+        for ancestor in util.collect_style_ancestors(style, entities, key):
+            node['tags'].add(f'hh:style:{ancestor}')
+
+
+def merge_styles(secondary, primary, with_tags=True):
+    if 'graphviz' in secondary:
+        primary_style = primary.get('style', secondary.get('style', {}))
+        primary_substitutions = primary.setdefault('substitutions', {})
+        for mode in ('node', 'scope'):
+            if mode == 'scope' and primary_style.get('scope') is not None:
+                continue
+            if mode in secondary['substitutions']:
+                util.merge_dict_by_key(secondary['substitutions'], primary_substitutions, mode)
+
+        primary_graphviz = primary.setdefault('graphviz', {})
+        for group in ('node', 'scope'):
+            if group == 'scope' and primary_style.get('scope') is not None:
+                continue
+            if group in secondary['graphviz']:
+                util.merge_dict_by_key(secondary['graphviz'], primary_graphviz, group)
+
+    return util.merge_style_result(secondary, primary, with_tags)
+
+
 def postprocess(nodes, edges):
     """Post-process nodes after parsing."""
     util.check_key_existence(nodes.must_exist, nodes.entities, 'node')
-    util.apply_styles(nodes.styled, nodes.entities)
+    util.apply_styles(nodes.styled, nodes.entities, style_merger=merge_styles)
 
     for node in nodes.entities.values():
         node['out'] = set()
@@ -78,10 +109,7 @@ def postprocess(nodes, edges):
                     parent = nodes.entities[scope_id]
                     if parent.get('scope') is not None:
                         to_visit.update(parent['scope'] - visited)
-        if node.get('style') is not None and node.get('style_notag') is None:
-            for ancestor in util.collect_style_ancestors(
-                    node['style'], nodes.entities):
-                node['tags'].add(f'hh:style:{ancestor}')
+        add_style_tags(node, nodes.entities)
 
 
 def add_branch_to_tree(branch, tree, node_key_paths, scopes, index=0):
@@ -184,6 +212,82 @@ def build_tree(nodes, nodes_view):
     return node_tree, node_key_paths, scopes
 
 
+def normalize_style(node):
+    """Normalize style specification of a node in place.
+
+    The style specification is mapped onto the internal representation:
+    'style' references the styles of the node and scope visualizations through
+    its 'node' and 'scope' keys and 'style_tags' declares whether the tags of
+    the referenced styles are inherited.
+
+    'style' accepts either a style id or a subsection with 'node', 'scope' and
+    'tags' keys, the 'style_notag' shorthand accepts a style id without a
+    subsection and never inherits the tags of the referenced style. A plain
+    style reference and 'style_notag' style both visualizations, an omitted
+    'scope' key falls back to the style referenced by 'node', the node style
+    applies to the scope visualization as well, an omitted 'node' key leaves
+    the node visualization with its own attributes only. Deprecated mode
+    specific label formats become the hh_label_format of the corresponding
+    node or scope graphviz attributes.
+    """
+    substitutions = node.get('substitutions')
+    if substitutions is None:
+        node['substitutions'] = {'node': {}, 'scope': {}}
+    else:
+        node['substitutions'] = {
+            'node': dict(substitutions),
+            'scope': dict(substitutions),
+        }
+
+    graphviz = node.get('graphviz')
+    if graphviz is None:
+        node['graphviz'] = {'node': {}, 'scope': {}}
+    else:
+        node_attrs = dict(graphviz)
+        scope_attrs = dict(graphviz)
+        has_label_format = 'hh_label_format' in graphviz
+        has_node_label_format = 'node_label_format' in graphviz
+        has_scope_label_format = 'scope_label_format' in graphviz
+        mode_keys = [key for key in util.label_format_keys if key != 'hh_label_format' and key in graphviz]
+        if mode_keys and has_label_format:
+            raise RuntimeError(f'Node {node["id"]} cannot combine {mode_keys[0]} with hh_label_format')
+        if has_node_label_format:
+            node_attrs['hh_label_format'] = node_attrs.pop('node_label_format')
+        node_attrs.pop('scope_label_format', None)
+        scope_attrs.pop('node_label_format', None)
+        if has_scope_label_format:
+            scope_attrs['hh_label_format'] = scope_attrs.pop('scope_label_format')
+        if has_label_format:
+            scope_attrs['hh_label_format'] = node_attrs['hh_label_format']
+        elif has_node_label_format and not has_scope_label_format:
+            scope_attrs.pop('hh_label_format', None)
+        node['graphviz'] = {'node': node_attrs, 'scope': scope_attrs}
+
+    subsection = util.style_subsection(node, 'Node', ['node', 'scope', 'tags'], 'node')
+
+    node.pop('style_notag', None)
+    if subsection is None:
+        # a plain style reference styles both visualizations of the node
+        style = node.pop('style', None)
+        if style is None:
+            node['style'] = {'node': None, 'scope': None}
+            return
+        node['style'] = {'node': style, 'scope': style}
+        node['style_tags'] = True
+        return
+
+    spec, with_tags = subsection
+
+    node.pop('style', None)
+    node_style = spec.get('node')
+    scope = spec.get('scope')
+    node['style'] = {
+        'node': node_style,
+        'scope': scope if scope is not None else node_style,
+    }
+    node['style_tags'] = with_tags
+
+
 def parse(yaml_nodes, nodes):
     """Parse YAML node definitions and populate the nodes structure."""
     for node in yaml_nodes:
@@ -195,27 +299,34 @@ def parse(yaml_nodes, nodes):
 
         gather('scope', node, nodes.must_exist)
 
-        has_style = gather('style', node, nodes.must_exist)
-        has_style_notag = gather('style_notag', node, nodes.must_exist)
+        normalize_style(node)
 
-        if has_style and has_style_notag:
-            raise RuntimeError(f'Node {key} cannot have both style and style_notag attributes')
+        style = node['style']
+        has_style_node = gather('node', style, nodes.must_exist)
+        has_style_scope = gather('scope', style, nodes.must_exist)
 
-        if has_style or has_style_notag:
+        if has_style_node:
             nodes.styled.append(node)
             nodes.entities[key] = node
+        elif has_style_scope:
+            # the raw node is kept among the styled entities, the merged copy
+            # provides the defaults of the module, the declarations of the node
+            # itself remain visible in the raw one
+            nodes.styled.append(node)
+            nodes.entities[key] = merge_styles(default, node)
         else:
-            nodes.entities[key] = util.merge_styles(default, node)
+            nodes.entities[key] = merge_styles(default, node)
 
 
-def get_substitutions(node):
-    """Get substitution values for formatting node labels."""
-    substitutions = dict(node['substitutions'])
+def get_substitutions(node, key='node'):
+    """Get substitution values for the selected node or scope visualization."""
+    substitutions = dict(node['substitutions'][key])
+    style = node['style'][key]
     substitutions.update({
         'label': node['label'],
         'id': node['id'],
         'scope': node['scope'],
-        'style': node['style']
+        'style': style
     })
     return substitutions
 

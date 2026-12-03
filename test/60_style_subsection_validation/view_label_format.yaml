@@ -1,0 +1,9 @@
+nodes:
+    - id: ["A", a]
+views:
+    - id: v
+      nodes: [a]
+      graphviz:
+          hh_label_format: 'V[{label}]'
+          node_label_format: 'N[{label}]'
+          scope_label_format: 'S[{label}]'

@@ -72,7 +72,6 @@ views:
     - id: hh_state_machine_view
       nodes: []
       graphviz:
-        graph:
-            rankdir: TB
-            style: "rounded, filled"
-            fillcolor: "#fafafa"
+          rankdir: TB
+          style: "rounded, filled"
+          fillcolor: "#fafafa"

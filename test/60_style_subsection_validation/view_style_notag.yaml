@@ -1,0 +1,9 @@
+nodes:
+    - id: ["A", a]
+    - id: ["", style]
+      graphviz:
+          style: filled
+views:
+    - id: v
+      nodes: [a]
+      style_notag: style

@@ -1,0 +1,9 @@
+digraph scope_format {
+compound=true;
+
+subgraph test1 {
+label="S[Test 1|scope]";
+cluster=true;
+"test1.test2" [label="Test 2"];
+}
+}

@@ -1,0 +1,9 @@
+digraph scalar_group {
+scope=box3d;
+compound=true;
+subgraph a {
+label=A;
+cluster=true;
+"a.b" [label=B];
+}
+}

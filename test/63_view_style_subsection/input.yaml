@@ -1,0 +1,215 @@
+nodes:
+    - id: ["Test 1", test1]
+    - id: ["Test 2", test2]
+      scope: test1
+    - id: ["Behavior 1", behavior1]
+    - id: ["Behavior 2", behavior2]
+    - id: ["Own", own]
+      substitutions:
+          mode: node
+    # node defaults of the views are declared with a node style
+    - id: ["", node_style]
+      graphviz:
+          fontsize: "24"
+          fontname: times
+    # scope defaults of the views are declared with a node style as well, the
+    # scope key references the scope visualization of the style
+    - id: ["", scope_style]
+      graphviz:
+          style: filled
+          fillcolor: lightyellow
+    # a node style carrying a label format and the substitutions it references,
+    # both are inherited by a view referencing the style, the format becomes
+    # the node default of the view
+    - id: ["", node_style_format]
+      substitutions:
+          mode: node
+      graphviz:
+          shape: box
+          hh_label_format: 'V[{label}|{mode}]'
+    # a node style distinguishing its two visualizations
+    - id: ["", style_split]
+      style:
+          node: node_style
+          scope: scope_style
+    - id: ["", scope_style_format]
+      substitutions:
+          mode: scope
+      graphviz:
+          hh_label_format: 'S[{label}|{mode}]'
+    - id: ["", style_split_format]
+      style:
+          node: node_style_format
+          scope: scope_style_format
+    - id: ["", substitution_only_style]
+      substitutions:
+          mode: node
+edges:
+    # edge defaults of the views are declared with an edge style, the style
+    # edge carries a tag of its own, so only the views selecting that tag
+    # render it
+    - link: [test1, test1, edge_style]
+      tags: [edge_style]
+      graphviz:
+          dir: both
+    - link: [behavior1, behavior2]
+views:
+    # a view style is a view with an explicitly empty node list, it is not
+    # rendered, its subsection declares node, scope and edge defaults and its
+    # graphviz section declares graph settings
+    - id: style
+      nodes: []
+      style:
+          node: node_style
+          scope: scope_style
+          edge: edge_style
+      graphviz:
+          style: filled
+          bgcolor: coral
+    # a plain style reference inherits graph, node, scope and edge settings,
+    # the own attributes of the view take precedence
+    - id: styled
+      nodes: [test1, test2]
+      style: style
+      graphviz:
+          bgcolor: lightblue
+    # the node group is merged and the scope group falls back to the node
+    # style as well
+    - id: partial
+      nodes: [test1, test2]
+      style:
+          node: node_style
+    # a plain style reference inherits the label format and the substitutions
+    # of the referenced style as well, the format is carried by the deprecated
+    # node group of the view style
+    - id: plain_format
+      nodes: [test1, test2]
+      style: style_format
+    # the deprecated node group accepts the legacy scope label format and
+    # applies it to scope clusters
+    - id: scope_format
+      nodes: [test1, test2]
+      substitutions:
+          mode: scope
+      graphviz:
+          node:
+              scope_label_format: 'S[{label}|{mode}]'
+    # hh_label_format is not accepted in the deprecated node group
+    - id: ignored_node_format
+      nodes: [test1, test2]
+      graphviz:
+          node:
+              hh_label_format: 'I[{label}]'
+    # an omitted scope key falls back to the style referenced by the node key,
+    # the scope defaults inherit the scope visualization of that style, while
+    # the node defaults inherit its node visualization
+    - id: fallback
+      nodes: [test1, test2]
+      style:
+          node: style_split
+    # an omitted node key contributes nothing to the node group, the scope
+    # defaults inherit the scope visualization of the referenced style only
+    - id: scope_only
+      nodes: [test1, test2]
+      style:
+          scope: style_split
+    # a view style contributing graph attributes
+    - id: style_v
+      nodes: []
+      graphviz:
+          rankdir: LR
+          bgcolor: coral
+    # a view style carrying legacy label formats in the deprecated node group,
+    # the formats become the node and scope defaults of a view referencing the
+    # style, the substitutions of the style are inherited with them
+    - id: style_v_format
+      nodes: []
+      substitutions:
+          graph_mode: graph
+      graphviz:
+          node:
+              node_label_format: 'G[{label}|{graph_mode}]'
+              scope_label_format: 'G[{label}|{graph_mode}]'
+    # a view style carrying legacy label formats and the substitutions they
+    # reference in the deprecated node group
+    - id: style_format
+      nodes: []
+      substitutions:
+          mode: node
+      graphviz:
+          node:
+              node_label_format: 'P[{label}|{mode}]'
+              scope_label_format: 'P[{label}|{mode}]'
+    - id: style_format_precedence
+      nodes: []
+      substitutions:
+          mode: style
+      graphviz:
+          node:
+              node_label_format: 'F[{label}|{mode}]'
+              scope_label_format: 'F[{label}|{mode}]'
+    # a view has no scope visualization, a stray style_scope key is ignored
+    - id: stray_scope
+      nodes: [test1, test2]
+      style: style
+      style_scope: style
+    # both views reference the same style, the attributes of the style
+    # consumed by the first one must survive for the second one, the own
+    # attributes of the first one take precedence and do not leak
+    - id: v1
+      nodes: [test1, test2]
+      style: style_v
+      graphviz:
+          bgcolor: lightgreen
+    - id: v2
+      nodes: [test1, test2]
+      style: style_v
+    # the view key merges every group of the referenced view style, the label
+    # format of its deprecated node group becomes the node default of the view
+    - id: graph_format
+      nodes: [test1, test2]
+      style:
+          view: style_v_format
+    - id: split_format
+      nodes: [test1, test2]
+      style:
+          node: style_split_format
+    - id: precedence_view
+      nodes: [test1]
+      substitutions:
+          mode: view
+      style:
+          view: style_format_precedence
+    - id: precedence_node
+      nodes: [own]
+      substitutions:
+          mode: view
+      style:
+          view: style_format_precedence
+    - id: format_owner
+      nodes: [test1]
+      style:
+          node: substitution_only_style
+          view: style_format_precedence
+    - id: plain_deprecated
+      nodes: [test1, test2]
+      style: style_v
+      graphviz:
+          node:
+              fontsize: "12"
+    - id: alias_v1
+      nodes: [test1, test2]
+      graphviz: &alias_graphviz
+          node:
+              node_label_format: 'A[{label}]'
+    - id: alias_v2
+      nodes: [test1, test2]
+      graphviz: *alias_graphviz
+    - id: behavior_style
+      nodes: []
+      neighbours: direct
+      expand: [recursive_out]
+    - id: behavior_view
+      nodes: [behavior1]
+      style:
+          view: behavior_style

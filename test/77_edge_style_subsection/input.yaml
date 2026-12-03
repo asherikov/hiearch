@@ -1,0 +1,25 @@
+nodes:
+    - id: ["A", a]
+    - id: ["B", b]
+    - id: ["C", c]
+    - id: ["D", d]
+edges:
+    - link: [a, b, style_edge]
+      tags: ["tag1"]
+      graphviz:
+          color: red
+    - link: [b, c]
+      style:
+          edge: style_edge
+    - link: [c, d]
+      style:
+          edge: style_edge
+          tags: false
+views:
+    - id: view_default
+    - id: view_tag1
+      edge_tags: ["tag1"]
+      neighbours: direct
+    - id: view_style
+      edge_tags: ["hh:style:style_edge"]
+      neighbours: direct

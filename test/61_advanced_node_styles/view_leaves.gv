@@ -1,0 +1,12 @@
+digraph view_leaves {
+compound=true;
+e [shape=box, style=filled, fillcolor=lightblue, color=red, label=E];
+d [label=D];
+c [shape=box, style=filled, fillcolor=lightblue, label=C];
+b [shape=box, style=filled, fillcolor=lightblue, label=B];
+a [shape=box, style=filled, fillcolor=lightblue, label=A];
+c -> d;
+d -> e;
+a -> b;
+b -> c;
+}

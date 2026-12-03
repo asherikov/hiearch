@@ -1,0 +1,12 @@
+nodes:
+    - id: ["A", a]
+    - id: ["B", b]
+edges:
+    - link: [a, b, style_edge]
+      graphviz:
+          color: red
+    - link: [b, a]
+      style:
+          node: a
+          edge: style_edge
+          scope: style_edge

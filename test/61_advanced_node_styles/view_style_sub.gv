@@ -1,0 +1,6 @@
+digraph view_style_sub {
+compound=true;
+n [label=N];
+m [shape=box, style=filled, fillcolor=lightblue, label=M];
+e [shape=box, style=filled, fillcolor=lightblue, color=red, label=E];
+}

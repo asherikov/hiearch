@@ -1,0 +1,165 @@
+# Example using diagrams package style for cloud architecture visualization
+# https://github.com/mingrammer/diagrams
+
+nodes:
+    - id: ["Mobile User", mobile_user]
+      style:
+          node: hh_diagrams_generic_device_mobile
+          tags: false
+    - id: ["Tablet User", tablet_user]
+      style:
+          node: hh_diagrams_generic_device_tablet
+          tags: false
+
+    - id: ["CloudFront\nCDN", cloudfront]
+      style:
+          node: hh_diagrams_aws_network_cloudfront
+          tags: false
+      scope: aws_frontend
+    - id: ["Application\nLoad Balancer", elb]
+      style:
+          node: hh_diagrams_aws_network_elb_application_load_balancer
+          tags: false
+      scope: aws_frontend
+
+    - id: ["EC2 Instances", ec2]
+      style:
+          node: hh_diagrams_aws_compute_ec2
+          tags: false
+      scope: aws_compute
+    - id: ["Lambda\nFunctions", lambda_func]
+      style:
+          node: hh_diagrams_aws_compute_lambda
+          tags: false
+      scope: aws_compute
+    - id: ["Elastic\nContainer", ecs]
+      style:
+          node: hh_diagrams_aws_compute_elastic_container_service
+          tags: false
+      scope: aws_compute
+    - id: ["S3 Buckets", s3]
+      style:
+          node: hh_diagrams_aws_storage_simple_storage_service_s3
+          tags: false
+      scope: aws_storage
+
+    - id: ["Prometheus", prometheus]
+      style:
+          node: hh_diagrams_onprem_monitoring_prometheus
+          tags: false
+    - id: ["Grafana", grafana]
+      style:
+          node: hh_diagrams_onprem_monitoring_grafana
+          tags: false
+
+    - id: ["AWS\nFrontend", aws_frontend]
+      style:
+          node: hh_diagrams_scope
+          tags: false
+    - id: ["AWS\nCompute", aws_compute]
+      style:
+          node: hh_diagrams_scope
+          tags: false
+    - id: ["AWS\nStorage", aws_storage]
+      style:
+          node: hh_diagrams_node_mode_scope
+          tags: false
+      substitutions:
+          resource_image: "aws/storage/simple-storage-service-s3.png"
+
+    # a scope style declaring the resource image of its own scope
+    # visualization, the label of the cluster is resolved from the substitution
+    # of the style
+    - id: ["", hh_test_scope_image_label]
+      style:
+          node: hh_diagrams_scope
+          scope: hh_diagrams_node_mode_scope
+      substitutions:
+          resource_image: "aws/storage/simple-storage-service-s3.png"
+    # a scope style declaring an image attribute, the scope visualization of a
+    # node referencing it resolves it into the image attribute of the cluster
+    - id: ["", hh_test_scope_image_attr]
+      style:
+          node: hh_diagrams_scope
+          scope: hh_diagrams_scope
+      graphviz:
+          image: "aws/network/cloudfront.png"
+    # the resource image of the cluster is declared by the scope style
+    - id: ["Scope\nLabel Image", scope_label_image]
+      tags: ["scope_image"]
+      style:
+          node: hh_diagrams_scope
+          scope: hh_test_scope_image_label
+          tags: false
+    - id: ["Scope Leaf", scope_label_leaf]
+      tags: ["scope_image"]
+      scope: scope_label_image
+      style:
+          node: hh_diagrams_scope
+          tags: false
+    # the image attribute of the cluster is declared by the scope style
+    - id: ["Scope\nImage Attribute", scope_image_attr]
+      tags: ["scope_image"]
+      style:
+          node: hh_diagrams_scope
+          scope: hh_test_scope_image_attr
+          tags: false
+    - id: ["Image Leaf", scope_image_leaf]
+      tags: ["scope_image"]
+      scope: scope_image_attr
+      style:
+          node: hh_diagrams_scope
+          tags: false
+
+edges:
+    - link: [mobile_user, cloudfront]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+    - link: [tablet_user, cloudfront]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+    - link: [cloudfront, elb]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+
+    - link: [elb, ec2]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+    - link: [elb, lambda_func]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+    - link: [elb, ecs]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+    - link: [ec2, s3]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+
+    - link: [prometheus, ec2]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+    - link: [prometheus, lambda_func]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+    - link: [grafana, prometheus]
+      style:
+          edge: hh_diagrams_link
+          tags: false
+
+views:
+    - id: cloud_architecture
+      style: hh_diagrams_view
+      tags: ["default"]
+    # the scope visualizations resolve the resource image and the image
+    # attribute declared by their scope styles
+    - id: scope_images
+      tags: ["scope_image"]

@@ -1,0 +1,27 @@
+nodes:
+    - id: ["", node_style]
+      graphviz:
+          shape: box
+          style: filled
+          fillcolor: lightblue
+    - id: ["", scope_style]
+      style: node_style
+      graphviz:
+          shape: box3d
+          fillcolor: lightyellow
+    - id: ["A", a]
+      style: {node: node_style, scope: scope_style}
+    - id: ["A leaf", a_leaf]
+      scope: a
+      style: {node: node_style, tags: false}
+    - id: ["B", b]
+      style: node_style
+      graphviz: {color: red}
+
+views:
+    - id: view_nodes
+      nodes: [a, b]
+    - id: view_scopes
+      nodes: [a, a_leaf, b]
+    - id: view_style_node
+      tags: ["hh:style:node_style"]

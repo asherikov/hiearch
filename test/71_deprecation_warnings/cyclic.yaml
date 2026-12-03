@@ -1,0 +1,8 @@
+nodes:
+    - id: ["A", a]
+      graphviz:
+          node_label_format: 'N[{label}]'
+      extra: &cycle [*cycle]
+views:
+    - id: v
+      nodes: [a]

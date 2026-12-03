@@ -1,0 +1,16 @@
+digraph default {
+compound=true;
+node2 [shape=rectangle, style=filled, fillcolor="#2ba516", color="#c4971b", fontcolor="#968b89", bgcolor="#d012ae", label=B];
+node1 [fillcolor="#986077", shape=rectangle, style=filled, label=A];
+subgraph scope {
+color="#393480";
+bgcolor="#a809c7";
+fontcolor="#c616b0";
+style=filled;
+label=Scope;
+cluster=true;
+"scope.child" [shape=box, label=Child];
+}
+node1 -> node2 [color="#9c11a0", fontcolor="#5fa5d8", bgcolor="#c6fc50"];
+node2 -> "scope.child" [color="#aee275", fontcolor="#10289a", bgcolor="#2bfaa5"];
+}

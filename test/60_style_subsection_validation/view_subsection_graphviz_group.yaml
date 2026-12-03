@@ -1,0 +1,13 @@
+nodes:
+    - id: ["A", a]
+    - id: ["", node_style]
+      graphviz:
+          fontsize: "24"
+views:
+    - id: v
+      nodes: [a]
+      style:
+          node: node_style
+      graphviz:
+          node:
+              fontsize: "12"

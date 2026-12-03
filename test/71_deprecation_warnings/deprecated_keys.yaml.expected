@@ -1,0 +1,7 @@
+"graphviz.edge" is deprecated, views support graph settings only
+"graphviz.graph" is deprecated, declare graph settings directly in the graphviz section
+"graphviz.node" is deprecated, views support graph settings only
+"graphviz.scope" is deprecated, views support graph settings only
+"label_format" is deprecated, use 'hh_label_format' instead
+"node_label_format" is deprecated, use 'hh_label_format' instead
+"scope_label_format" is deprecated, use 'hh_label_format' instead

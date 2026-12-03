@@ -1,0 +1,9 @@
+digraph alias_v2 {
+compound=true;
+
+subgraph test1 {
+label="Test 1";
+cluster=true;
+"test1.test2" [label="A[Test 2]"];
+}
+}

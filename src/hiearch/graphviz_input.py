@@ -164,11 +164,9 @@ def dot_to_hiearch(file_id, dot_content):
         style_view = {
             'id': graph_status.view_id,
             'tags': [graph_status.view_id],
-            'graphviz': {
-                'graph': _unquote_attributes(graph.get_attributes())
-            }
+            'graphviz': _unquote_attributes(graph.get_attributes())
         }
-        style_view['graphviz']['graph'].update(_extract_default_attributes(graph.get_node("graph")))
+        style_view['graphviz'].update(_extract_default_attributes(graph.get_node("graph")))
         hiearch_data['views'].append(style_view)
 
         _process_contents(graph, hiearch_data, graph_status, AttributeContainer(graph, None), None)

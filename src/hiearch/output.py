@@ -27,18 +27,42 @@ def resolve_resource_path(resource_path, resource_dirs, temp_dir, copied_resourc
     raise RuntimeError(f'Resource not found: {resource_path}')
 
 
+def resolve_view_resources(view, temp_dir, resource_dirs, copied_resources):
+    substitutions = view.get('substitutions') or {}
+    resolved = {}
+    for mode in ('node', 'scope'):
+        mode_substitutions = dict(substitutions.get(mode, {}))
+        for subst_key, subst_value in mode_substitutions.items():
+            if subst_key.startswith("resource_"):
+                mode_substitutions[subst_key] = resolve_resource_path(
+                    subst_value, resource_dirs, temp_dir, copied_resources)
+        resolved[mode] = mode_substitutions
+    view['substitutions'] = resolved
+
+    graphviz = dict(view.get('graphviz') or {})
+    for mode in ('node', 'scope'):
+        mode_graphviz = dict(graphviz.get(mode, {}))
+        if 'image' in mode_graphviz:
+            mode_graphviz['image'] = resolve_resource_path(
+                mode_graphviz['image'], resource_dirs, temp_dir, copied_resources)
+        graphviz[mode] = mode_graphviz
+    view['graphviz'] = graphviz
+    return copied_resources
+
+
 def resolve_resources(node_ids, nodes, temp_dir, resource_dirs, copied_resources):
     for node_id in node_ids:
         node = nodes[node_id]
-        substitutions = node.get('substitutions', {})
+        for mode in ('node', 'scope'):
+            substitutions = node['substitutions'][mode]
+            for subst_key, subst_value in substitutions.items():
+                if subst_key.startswith("resource_"):
+                    relative_path = resolve_resource_path(subst_value, resource_dirs, temp_dir, copied_resources)
+                    node['substitutions'][mode][subst_key] = relative_path
 
-        for subst_key, subst_value in substitutions.items():
-            if subst_key.startswith("resource_"):
-                relative_path = resolve_resource_path(subst_value, resource_dirs, temp_dir, copied_resources)
-                node['substitutions'][subst_key] = relative_path
-
-        if 'graphviz' in node and 'image' in node['graphviz']:
-            relative_path = resolve_resource_path(node['graphviz']['image'], resource_dirs, temp_dir, copied_resources)
-            node['graphviz']['image'] = relative_path
+            graphviz = node['graphviz'][mode]
+            if 'image' in graphviz:
+                relative_path = resolve_resource_path(graphviz['image'], resource_dirs, temp_dir, copied_resources)
+                graphviz['image'] = relative_path
 
     return copied_resources

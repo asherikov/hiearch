@@ -1,0 +1,7 @@
+nodes:
+    - id: ["A", a]
+views:
+    - id: v
+      nodes: [a]
+      style:
+          node: missing_node_style

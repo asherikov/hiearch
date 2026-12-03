@@ -1,0 +1,7 @@
+digraph view_leaves_isolated {
+compound=true;
+n [label=N];
+m [shape=box, style=filled, fillcolor=lightblue, label=M];
+l [fillcolor="#35b087", label=L];
+k [shape=box, style=filled, fillcolor=lightblue, label=K];
+}

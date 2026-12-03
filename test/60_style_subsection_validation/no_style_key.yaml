@@ -1,0 +1,7 @@
+nodes:
+    - id: ["", style_node]
+      graphviz:
+          shape: box
+    - id: ["A", a]
+      style:
+          tags: false

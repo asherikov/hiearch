@@ -1,0 +1,12 @@
+digraph view_scopes {
+compound=true;
+b [shape=box, style=filled, fillcolor=lightblue, color=red, label=B];
+subgraph a {
+shape=box3d;
+style=filled;
+fillcolor=lightyellow;
+label=A;
+cluster=true;
+"a.a_leaf" [shape=box, style=filled, fillcolor=lightblue, label="A leaf"];
+}
+}

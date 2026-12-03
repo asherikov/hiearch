@@ -15,6 +15,7 @@ from . import hh_edge
 from . import hh_node
 from . import hh_view
 from . import output
+from . import util
 
 
 class ParsedEntities:
@@ -26,7 +27,13 @@ class ParsedEntities:
         self.styled = []
 
 
-def parse(temp_dir, filenames, resource_dirs=None):
+def parse(temp_dir, filenames, resource_dirs=None, user_filenames=None):
+    """Parse input files.
+
+    user_filenames lists the files that were provided by the user, only those
+    are checked for deprecated keys, the styles shipped with hiearch are not
+    user input.
+    """
     nodes = ParsedEntities()
     edges = ParsedEntities()
     views = ParsedEntities()
@@ -47,6 +54,9 @@ def parse(temp_dir, filenames, resource_dirs=None):
             # Process YAML files as usual
             with open(filename, encoding='utf-8') as file:
                 data = yaml.load(file, Loader=yaml.SafeLoader)
+
+        if user_filenames is None or filename in user_filenames:
+            util.check_deprecated(data, filename)
 
         if 'nodes' in data:
             hh_node.parse(data['nodes'], nodes)
@@ -145,6 +155,8 @@ def main():
                 # Style without variant (no dash)
                 style_variants[style_name] = [(style_name, str(yaml_file))]
 
+    user_filenames = list(args.inputs)
+
     if args.styles:
         # Use provided style patterns
         patterns = [p for pattern_list in args.styles for p in pattern_list.split(',')]
@@ -171,11 +183,12 @@ def main():
     # Use temporary directory if specified, otherwise use output directory
     temp_dir = args.temp_dir if args.temp_dir is not None else args.output
 
-    nodes, views, resource_dirs = parse(temp_dir, args.inputs, args.resource_dirs)
+    nodes, views, resource_dirs = parse(temp_dir, args.inputs, args.resource_dirs, user_filenames)
 
     copied_resources = set()
     for view in views.values():
         if len(view['nodes']) > 0:
+            copied_resources = output.resolve_view_resources(view, temp_dir, resource_dirs, copied_resources)
             # Resolve and copy resources from selected nodes before generating views
             copied_resources = output.resolve_resources(view['nodes'], nodes, temp_dir, resource_dirs, copied_resources)
 

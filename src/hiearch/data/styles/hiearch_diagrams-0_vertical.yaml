@@ -4,7 +4,8 @@
 
 # Base style node with common attributes for all diagrams icons
 # Provider-specific nodes inherit from this using 'style' (to inherit tags)
-# User nodes inherit from provider nodes using 'style_notag' (to NOT inherit tags)
+# User nodes inherit from provider nodes using 'style' with 'tags: false'
+# (to NOT inherit tags)
 nodes:
     - id: ["", hh_diagrams_base]
       tags: ["hh_diagrams_style"]
@@ -13,7 +14,8 @@ nodes:
           fontname: "Sans-Serif"
           fontsize: "24"
 
-    - id: ["", hh_diagrams_node]
+    # attributes of an icon node, shared by its visualization modes
+    - id: ["", hh_diagrams_node_base]
       style: hh_diagrams_base
       graphviz:
           style: "rounded,dashed"
@@ -23,9 +25,19 @@ nodes:
           width: 3.2
           height: 4
           color: black
-          # HTML table label format: top row = icon, bottom row = label
-          node_label_format: '<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td><img src="{resource_image}" scale="true"/></td></tr><tr><td>{label}</td></tr></table>>'
-          scope_label_format: '<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td><img src="{resource_image}" scale="true"/></td></tr><tr><td>{label}</td></tr></table>>'
+
+    # Internal node mode for hh_diagrams_node: top row = icon, bottom row = label
+    - id: ["", hh_diagrams_node_mode_node]
+      style: hh_diagrams_node_base
+      graphviz:
+          hh_label_format: '<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td><img src="{resource_image}" scale="true"/></td></tr><tr><td>{label}</td></tr></table>>'
+
+    # icon node, the label format is selected by the visualization mode
+    - id: ["", hh_diagrams_node]
+      style:
+          node: hh_diagrams_node_mode_node
+          scope: hh_diagrams_node_mode_scope
+          tags: true
 
     # Scope/Cluster node for grouping elements (like diagrams.Cluster)
     # Use this as a parent node to group related elements visually
@@ -38,14 +50,11 @@ nodes:
           color: "#CCCCCC"
           margin: "25"
 
-    # Scope/Cluster node carrying an icon to the left of its label, for the
-    # icon clusters of generated diagrams, e.g. the KubeDiagrams Application
-    # boxes.
-    - id: ["", hh_diagrams_scope_icon]
-      style: hh_diagrams_scope
+    # Internal scope mode for hh_diagrams_node and icon clusters: icon left of label
+    - id: ["", hh_diagrams_node_mode_scope]
+      style: hh_diagrams_node_mode_node
       graphviz:
-          node_label_format: '<<table cellspacing="6" border="0" cellborder="0" cellpadding="0"><tr><td fixedsize="true" width="48" height="48"><img src="{resource_image}" scale="true"/></td><td>{label}</td></tr></table>>'
-          scope_label_format: '<<table cellspacing="6" border="0" cellborder="0" cellpadding="0"><tr><td fixedsize="true" width="48" height="48"><img src="{resource_image}" scale="true"/></td><td>{label}</td></tr></table>>'
+          hh_label_format: '<<table cellspacing="6" border="0" cellborder="0" cellpadding="0"><tr><td fixedsize="true" width="48" height="48"><img src="{resource_image}" scale="true"/></td><td>{label}</td></tr></table>>'
 
 edges:
     - link: [hh_diagrams_node, hh_diagrams_node, hh_diagrams_link]
@@ -62,8 +71,7 @@ views:
     - id: hh_diagrams_view
       nodes: []
       graphviz:
-          graph:
-              pad: "0"
-              splines: "polyline"
-              nodesep: "0.5"
-              ranksep: "2.0"
+          pad: "0"
+          splines: "polyline"
+          nodesep: "0.5"
+          ranksep: "2.0"

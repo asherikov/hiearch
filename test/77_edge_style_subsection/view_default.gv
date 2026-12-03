@@ -1,0 +1,8 @@
+digraph view_default {
+compound=true;
+d [label=D];
+c [label=C];
+b [label=B];
+a [label=A];
+c -> d [color=red];
+}

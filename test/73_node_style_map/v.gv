@@ -1,0 +1,13 @@
+digraph v {
+compound=true;
+
+d [label=D];
+c [label=C];
+b [label=B];
+a [label=A];
+c -> d [color=red];
+d -> a;
+a -> c [color=red];
+a -> b [color=red];
+b -> c [color=red];
+}
