@@ -13,6 +13,6 @@ height=4;
 color=black;
 label=<<table cellspacing="6" border="0" cellborder="0" cellpadding="0"><tr><td fixedsize="true" width="48" height="48"><img src="mobile.png" scale="true"/></td><td>Parent</td></tr></table>>;
 cluster=true;
-"parent.child" [shape=box, fontname="Sans-Serif", fontsize=24, style="rounded,dashed", fontcolor="#2D3436", penwidth=0.5, margin=0, width=3.2, height=4, color=black, label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td><img src="tablet.png" scale="true"/></td></tr><tr><td>Child</td></tr></table>>];
+"parent.child" [shape=box, fontname="Sans-Serif", fontsize=24, style="rounded,dashed", fontcolor="#2D3436", penwidth=0.5, margin=0, width=3.2, height=4, color=black, label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td fixedsize="true" width="256" height="256"><img src="tablet.png" scale="true"/></td></tr><tr><td>Child</td></tr></table>>];
 }
 }
