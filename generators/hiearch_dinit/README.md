@@ -23,8 +23,8 @@ Usage
 
 There are two kinds of output:
 
-1.  Service dependency graph.
-2.  Dependency graph style which specifies visualization parameters.
+1. Service dependency graph.
+2. Dependency graph style which specifies visualization parameters.
 
 Both files have to be passed to `hiearch` for diagram generation.
 
@@ -84,6 +84,7 @@ Example output
 --------------
 
 <figure>
+
 <img src="https://raw.githubusercontent.com/asherikov/hiearch/refs/heads/master/generators/hiearch_dinit/examples/dinit_service_example.svg" alt="example" />
 </figure>
 

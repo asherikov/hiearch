@@ -27,6 +27,7 @@
   - [Use Case](#use-case)
   - [Activity diagram](#activity-diagram)
   - [Python diagrams](#python-diagrams)
+  - [Legend](#legend)
 - [Generators](#generators)
   - [`hiearch_dinit`](#hiearch_dinit)
 - [Deprecation](#deprecation)
@@ -36,15 +37,14 @@ Introduction
 
 `hiearch` is a CLI utility that generates multiple diagrams (views) from a
 shared description in `yaml` format. Descriptions provide node hierarchies that
-are automatically expanded, collapsed, or hidden, depending on the
-configuration of a view, which makes the utility more similar to design tools
-such as <https://structurizr.com> and
-<https://github.com/soulspace-org/overarch> than to simple generators such as
-`graphviz`. `hiearch` is more abstract than design frameworks such as UML, C4
-or SysML: the most important aspects of a system are its decomposition into
-components and connections between them, `hiearch` provides just that so that
-you can focus on documenting your system rather than fitting it into a specific
-framework. Diagrams are rendered with `graphviz`.
+are automatically expanded, collapsed, or hidden, depending on the configuration
+of a view, which makes the utility more similar to design tools such as
+<https://structurizr.com> and <https://github.com/soulspace-org/overarch> than
+to simple generators such as `graphviz`. `hiearch` is more abstract than design
+frameworks such as UML, C4 or SysML: the most important aspects of a system are
+its decomposition into components and connections between them, `hiearch`
+provides just that so that you can focus on documenting your system rather than
+fitting it into a specific framework. Diagrams are rendered with `graphviz`.
 
 Features
 ========
@@ -375,6 +375,8 @@ views:
 </tr>
 
 </table>
+
+### Automatic tags
 
 Nodes and edges are automatically tagged based on their structural
 relationships.
@@ -1021,12 +1023,11 @@ views:
 Formatted node labels
 ---------------------
 
-Labels are formatted with the `hh_label_format` graphviz attribute, which supports
-HTML-like labels, see
-https://graphviz.org/doc/info/shapes.html#html — the attribute can be declared
-by a node or inherited from a style, the `{label}`, `{id}`, `{scope}` and
-`{style}` fields are always available, `{style}` resolves to the style of the
-current visualization.
+Labels are formatted with the `hh_label_format` graphviz attribute, which
+supports HTML-like labels, see https://graphviz.org/doc/info/shapes.html#html —
+the attribute can be declared by a node or inherited from a style, the
+`{label}`, `{id}`, `{scope}` and `{style}` fields are always available,
+`{style}` resolves to the style of the current visualization.
 
     nodes:
         - id: ["A", a]
@@ -1053,19 +1054,32 @@ current visualization.
           nodes: [a, b, a_leaf]
 
 <table width="100%">
+
 <tr>
-<td align="center" width="50%"><img src="https://raw.githubusercontent.com/asherikov/hiearch/master/test/75_formatted_node_labels/view_nodes.svg" alt="view_nodes" width="49%" /><br /> view_nodes</td>
-<td align="center" width="50%"><img src="https://raw.githubusercontent.com/asherikov/hiearch/master/test/75_formatted_node_labels/view_scopes.svg" alt="view_scopes" width="49%" /><br /> view_scopes</td>
+
+<td align="center" width="50%">
+
+<img src="https://raw.githubusercontent.com/asherikov/hiearch/master/test/75_formatted_node_labels/view_nodes.svg" alt="view_nodes" width="49%" /><br />
+view_nodes
+</td>
+
+<td align="center" width="50%">
+
+<img src="https://raw.githubusercontent.com/asherikov/hiearch/master/test/75_formatted_node_labels/view_scopes.svg" alt="view_scopes" width="49%" /><br />
+view_scopes
+</td>
+
 </tr>
+
 </table>
 
 Advanced node styles
 --------------------
 
 The `style` parameter of nodes accepts a subsection with the optional `node`,
-`scope` and `tags` keys, which select a style per visualization of the node.
-A plain style reference applies to both visualizations, and `tags: false`
-disables tag inheritance.
+`scope` and `tags` keys, which select a style per visualization of the node. A
+plain style reference applies to both visualizations, and `tags: false` disables
+tag inheritance.
 
 <table>
 
@@ -1099,8 +1113,7 @@ nodes:
     - id: ["B", b]
       style: node_style
       graphviz: {color: red}
-
-views:
+&#10;views:
     # children are excluded, so A renders as a node
     - id: view_nodes
       nodes: [a, b]
@@ -1525,8 +1538,8 @@ The `diagrams` style provides access to icons from the
 (<http://diagrams.mingrammer.com>), allowing creation of cloud system
 architecture diagrams. The package is not a hiearch dependency and must be
 installed separately; its resources directory (typically
-`~/.local/lib/python3.X/site-packages/resources`) can be passed to `hiearch` like
-this
+`~/.local/lib/python3.X/site-packages/resources`) can be passed to `hiearch`
+like this
 
 ``` bash
 hiearch -r /path/to/diagrams/resources input.yaml
@@ -1599,13 +1612,22 @@ views:
 </pre>
 
 Note that SVG with other embedded SVG is not always rendered properly, and
-embedded pictures may get lost during conversion to other formats. The PNG
-below was generated with
+embedded pictures may get lost during conversion to other formats. The PNG below
+was generated with
 `rsvg-convert cloud_architecture.svg --format=png --output=cloud_architecture.png`,
 exporting directly to PNG using graphviz won’t work. Also, the included images
 must be present in the output directory.
 
 <img src="https://raw.githubusercontent.com/asherikov/hiearch/master/test/34_diagrams_style/cloud_architecture.png" alt="cloud_architecture" />
+
+Legend
+------
+
+The `legend` style provides reusable building blocks for node and edge legends.
+See `test/78_legend/input.yaml` illustrated below for a complete node-and-edge
+legend.
+
+<img src="https://raw.githubusercontent.com/asherikov/hiearch/master/test/78_legend/legend.svg" alt="legend" />
 
 Generators
 ==========
@@ -1627,6 +1649,7 @@ See `generators/hiearch_dinit/README.md` for more information.
 ### Example output
 
 <figure>
+
 <img src="https://raw.githubusercontent.com/asherikov/hiearch/refs/heads/master/generators/hiearch_dinit/examples/dinit_service_example.svg" alt="example" />
 </figure>
 

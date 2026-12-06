@@ -30,6 +30,7 @@ Hiearch processes YAML files that define:
 
 ### Views
 Views define which nodes are visualized and how they are selected:
+- **hh_legend_view**: Legends for node and edge styles
 - **hh_state_machine_view**: State machine diagrams
 - **hh_use_case_view**: Use case diagrams
 - **default**: Default view

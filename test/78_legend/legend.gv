@@ -1,0 +1,27 @@
+digraph legend {
+rankdir=TB;
+pad=0;
+nodesep=0.25;
+ranksep=0.4;
+splines=polyline;
+compound=true;
+
+subgraph legend {
+shape=box;
+style="rounded,filled";
+fillcolor=white;
+color="#CCCCCC";
+fontname="Sans-Serif";
+fontsize=16;
+margin=12;
+penwidth=1;
+label=Legend;
+cluster=true;
+"legend.legend_service" [shape=box, style="rounded,filled", fillcolor="#E5F5FD", color="#0765D8", fontname="Sans-Serif", fontsize=14, margin="0.2,0.1", label=Service];
+"legend.legend_edge_right" [shape=plaintext, fontname="Sans-Serif", fontsize=14, margin=0, label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="6"><tr><td port="api" align="left" height="30">API call</td></tr><tr><td port="telemetry" align="left" height="30">Telemetry</td></tr></table>>];
+"legend.legend_edge_left" [shape=plaintext, fontname="Sans-Serif", fontsize=14, margin=0, label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="6"><tr><td height="30" width="10"></td><td port="api" height="30" width="10"></td></tr><tr><td height="30" width="10"></td><td port="telemetry" height="30" width="10"></td></tr></table>>];
+"legend.legend_database" [shape=cylinder, style=filled, fillcolor="#FFF3E0", color="#C2410C", fontname="Sans-Serif", fontsize=14, margin="0.2,0.1", label=Database];
+}
+"legend.legend_edge_left" -> "legend.legend_edge_right" [color="#2E7D32", style=dotted, arrowsize=1.5, penwidth=3, tailport="api:e", headport="api:w", constraint=false];
+"legend.legend_edge_left" -> "legend.legend_edge_right" [color="#5F15BA", style=dotted, arrowsize=1.5, penwidth=3, tailport="telemetry:e", headport="telemetry:w", constraint=false];
+}

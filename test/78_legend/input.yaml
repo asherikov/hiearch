@@ -1,0 +1,76 @@
+nodes:
+    - id: ["Legend", legend]
+      style_notag: hh_legend_scope
+
+    - id: ["Service", legend_service]
+      scope: legend
+      style_notag: legend_service_style
+
+    - id: ["Database", legend_database]
+      scope: legend
+      style_notag: legend_database_style
+
+    - id: ["", legend_service_style]
+      tags: [legend_style]
+      style_notag: hh_legend_node
+      graphviz:
+          fillcolor: "#E5F5FD"
+          color: "#0765D8"
+
+    - id: ["", legend_database_style]
+      tags: [legend_style]
+      style_notag: hh_legend_node
+      graphviz:
+          shape: cylinder
+          style: filled
+          fillcolor: "#FFF3E0"
+          color: "#C2410C"
+
+    - id: ["", legend_edge_left]
+      scope: legend
+      style_notag: hh_legend_edge_left
+      substitutions:
+          rows: '<tr><td height="30" width="10"></td><td port="api" height="30" width="10"></td></tr><tr><td height="30" width="10"></td><td port="telemetry" height="30" width="10"></td></tr>'
+
+    - id: ["", legend_edge_right]
+      scope: legend
+      style_notag: hh_legend_edge_right
+      substitutions:
+          rows: '<tr><td port="api" align="left" height="30">API call</td></tr><tr><td port="telemetry" align="left" height="30">Telemetry</td></tr>'
+
+edges:
+    - link: [legend_service, legend_database, legend_api_style]
+      tags: [legend_style]
+      graphviz:
+          color: "#2E7D32"
+          style: dotted
+          arrowsize: 1.5
+          penwidth: 3
+
+    - link: [legend_service, legend_database, legend_telemetry_style]
+      tags: [legend_style]
+      graphviz:
+          color: "#5F15BA"
+          style: dotted
+          arrowsize: 1.5
+          penwidth: 3
+
+    - link: [legend_edge_left, legend_edge_right, legend_api]
+      style_notag: legend_api_style
+      graphviz:
+          tailport: "api:e"
+          headport: "api:w"
+          constraint: false
+
+    - link: [legend_edge_left, legend_edge_right, legend_telemetry]
+      style_notag: legend_telemetry_style
+      graphviz:
+          tailport: "telemetry:e"
+          headport: "telemetry:w"
+          constraint: false
+
+views:
+    - id: legend
+      style: hh_legend_view
+      tags: [default]
+      edge_tags: [default]
