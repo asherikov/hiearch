@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hiearch",
+  "version": "0.12.1",
+  "description": "Generate hierarchical decomposition diagrams and views from YAML descriptions",
+  "author": {
+    "name": "Alexander Sherikov",
+    "email": "asherikov@yandex.com"
+  },
+  "homepage": "https://github.com/asherikov/hiearch",
+  "repository": "https://github.com/asherikov/hiearch",
+  "license": "Apache-2.0",
+  "keywords": ["diagrams", "architecture", "graphviz", "yaml"]
+}

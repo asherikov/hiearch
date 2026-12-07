@@ -123,7 +123,7 @@ def main():
 
     # Handle --install-skill option
     if args.install_skill is not False:
-        skill_dir = args.install_skill if isinstance(args.install_skill, str) else os.path.expanduser('~/.qwen/skills/hiearch')
+        skill_dir = args.install_skill if isinstance(args.install_skill, str) else os.path.expanduser('~/.qwen/skills')
         install_skill(skill_dir)
         return
 

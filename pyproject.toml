@@ -40,8 +40,10 @@ Issues = "https://github.com/asherikov/hiearch/issues"
 
 [tool.hatch.build.targets.wheel.sources]
 "src/hiearch" = "hiearch"
+"skills/hiearch" = "hiearch/data/skill"
 
 [tool.hatch.build]
 include = [
     "hiearch",
+    "skills/hiearch",
 ]

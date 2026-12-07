@@ -82,8 +82,11 @@ Extras
 - Several predefined styles distributed with the utility, e.g., for generation
   of state machine graphs, see examples in this file.
 
-- \[Beta\] Package includes a coding agent skill, which can be installed to a
-  given directory by `hiearch`.
+- \[Beta\] This repository is an installable
+  [Agent Plugins v1](https://agent-plugins.org/) package for coding agents; install
+  it in Qwen Code with `qwen extensions install asherikov/hiearch`. Alternatively,
+  install the skill to a given parent skills directory with
+  `hiearch --install-skill <directory>`.
 
 Comparison
 ----------

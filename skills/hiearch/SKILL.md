@@ -200,7 +200,6 @@ hiearch <input-file.yaml> [options]
 - `-f FORMAT`, `--format FORMAT`: Output format (default: svg)
 - `-t TEMP_DIR`, `--temp-dir TEMP_DIR`: Temporary files output directory (defaults to output directory)
 - `-r DIR`, `--resource-dirs DIR`: Directories to search for graphical resources (can be specified multiple times)
-- `-i [DIR]`, `--install-skill [DIR]`: Install hiearch skill to coding agent skill directory
 - `-h`, `--help`: Show help message
 
 ### Examples
@@ -213,16 +212,6 @@ hiearch config.yaml -o ./diagrams
 Generate self-contained SVG with embedded images:
 ```bash
 hiearch config.yaml -o ./diagrams -f svg:cairo
-```
-
-Install skill to default directory:
-```bash
-hiearch -i
-```
-
-Install skill to custom directory:
-```bash
-hiearch -i /custom/path/.qwen/skills/hiearch
 ```
 
 Generate in PNG format:
@@ -430,21 +419,6 @@ pipx install hiearch
 Verify installation:
 ```bash
 hiearch --help
-```
-
-### Installing Coding Agent Skill
-
-To install the hiearch skill for coding agents:
-
-```bash
-hiearch -i
-```
-
-This will install the skill to the default agent skill directory. Restart the coding agent to activate it.
-
-For custom installation paths:
-```bash
-hiearch -i /path/to/agent/skills/hiearch
 ```
 
 ## Best Practices

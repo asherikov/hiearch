@@ -40,6 +40,8 @@ test_generic:
 	hiearch --install-skill ${BUILD_DIR}/$@/
 	test -d "${BUILD_DIR}/$@/hiearch"
 	test -f "${BUILD_DIR}/$@/hiearch/SKILL.md"
+	HOME=${BUILD_DIR}/$@/home hiearch --install-skill
+	test -f "${BUILD_DIR}/$@/home/.qwen/skills/hiearch/SKILL.md"
 
 36_list_styles:
 	mkdir -p ${BUILD_DIR}/$@
