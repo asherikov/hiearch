@@ -14,11 +14,12 @@ class Neighbours():
     DIRECT_WITH_PARENTS = 'direct_with_parents'
     EXPLICIT = 'explicit'
     PARENT = 'parent'
+    ALL_PARENTS = 'all_parents'
     RECURSIVE_IN = 'recursive_in'
     RECURSIVE_OUT = 'recursive_out'
     RECURSIVE_ALL = 'recursive_all'
 
-    types = [DIRECT, DIRECT_WITH_PARENTS, EXPLICIT, PARENT, RECURSIVE_IN, RECURSIVE_OUT, RECURSIVE_ALL]
+    types = [DIRECT, DIRECT_WITH_PARENTS, EXPLICIT, PARENT, ALL_PARENTS, RECURSIVE_IN, RECURSIVE_OUT, RECURSIVE_ALL]
 
 
 
@@ -73,11 +74,8 @@ def select_direct(view, nodes, edges, add_nodes):
             add_nodes.add(edges[edge_key][dir_key])
 
 
-def select_direct_with_parents(view, nodes, edges, add_nodes):
-    """Select directly connected nodes and all their parent scopes."""
-    select_direct(view, nodes, edges, add_nodes)
-
-    to_process = set(add_nodes)
+def _add_parent_scopes(node_keys, nodes, add_nodes):
+    to_process = set(node_keys)
     while to_process:
         node_key = to_process.pop()
         node = nodes[node_key]
@@ -94,6 +92,17 @@ def select_direct_with_parents(view, nodes, edges, add_nodes):
                 node = nodes[next_scope]
             else:
                 break
+
+
+def select_direct_with_parents(view, nodes, edges, add_nodes):
+    """Select directly connected nodes and all their parent scopes."""
+    select_direct(view, nodes, edges, add_nodes)
+    _add_parent_scopes(add_nodes, nodes, add_nodes)
+
+
+def select_all_parents(view, nodes, add_nodes):
+    """Select all parent scopes of explicitly requested nodes."""
+    _add_parent_scopes(view['nodes'], nodes, add_nodes)
 
 
 def select_parent(view, nodes, edges, add_nodes):
@@ -200,6 +209,9 @@ def select_neighbours_for_view(view, nodes, edges):
 
     elif Neighbours.PARENT == view['neighbours']:
         select_parent(view, nodes, edges, add_nodes)
+
+    elif Neighbours.ALL_PARENTS == view['neighbours']:
+        select_all_parents(view, nodes, add_nodes)
 
     elif Neighbours.RECURSIVE_IN == view['neighbours']:
         select_recursive(view, nodes, edges, add_nodes, 'in')

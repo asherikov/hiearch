@@ -1,0 +1,19 @@
+digraph all_parents {
+compound=true;
+
+standalone [label=Standalone];
+subgraph root {
+label=Root;
+cluster=true;
+subgraph "root.parent_b" {
+label="Parent B";
+cluster=true;
+"root.parent_b.child_b" [label="Child B"];
+}
+subgraph "root.parent_a" {
+label="Parent A";
+cluster=true;
+"root.parent_a.child_a" [label="Child A"];
+}
+}
+}

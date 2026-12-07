@@ -1,0 +1,21 @@
+digraph all_parents_multiscope {
+compound=true;
+
+subgraph root {
+label=Root;
+cluster=true;
+subgraph "root.root" {
+label=Root;
+cluster=true;
+subgraph "root.root.parent_b" {
+label="Parent B";
+cluster=true;
+subgraph "root.root.parent_b.parent_a" {
+label="Parent A";
+cluster=true;
+"root.root.parent_b.parent_a.multi_child" [label="Multi Child"];
+}
+}
+}
+}
+}

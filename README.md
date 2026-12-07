@@ -620,6 +620,8 @@ There are several types of automated node selection:
   scopes of directly connected nodes;
 - `parent` – similar to `direct`, but instead of directly connected nodes their
   top-most parents (scopes) are selected;
+- `all_parents` – explicitly specified nodes and all of their ancestor scopes are
+  selected, without adding direct connections;
 - `recursive_in`, `recursive_out`, `recursive_all` – recursively expand
   connections of explicitly selected nodes.
 

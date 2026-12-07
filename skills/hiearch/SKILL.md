@@ -166,6 +166,7 @@ Control which connected nodes are included:
 - `direct`: Nodes directly connected to selected nodes
 - `direct_with_parents`: Directly connected nodes and their parent scopes
 - `parent`: Parent nodes up the hierarchy
+- `all_parents`: Explicitly selected nodes and all their ancestor scopes
 - `recursive_in`: Recursively select nodes connected inward
 - `recursive_out`: Recursively select nodes connected outward
 - `recursive_all`: Both recursive_in and recursive_out

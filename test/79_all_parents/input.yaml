@@ -1,0 +1,23 @@
+nodes:
+    - id: ["Root", root]
+    - id: ["Parent A", parent_a]
+      scope: root
+    - id: ["Parent B", parent_b]
+      scope: root
+    - id: ["Child A", child_a]
+      scope: parent_a
+    - id: ["Child B", child_b]
+      scope: parent_b
+    - id: ["Multi Child", multi_child]
+      scope: [parent_a, parent_b]
+    - id: ["Standalone", standalone]
+    - id: ["Connected", connected]
+edges:
+    - link: [child_a, connected]
+views:
+    - id: all_parents
+      nodes: [child_a, child_b, standalone]
+      neighbours: all_parents
+    - id: all_parents_multiscope
+      nodes: [multi_child]
+      neighbours: all_parents
