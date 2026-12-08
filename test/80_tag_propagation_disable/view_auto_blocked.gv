@@ -1,0 +1,5 @@
+digraph view_auto_blocked {
+compound=true;
+
+c [color=red, label=C];
+}

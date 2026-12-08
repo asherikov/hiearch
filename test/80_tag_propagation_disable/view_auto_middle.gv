@@ -1,0 +1,5 @@
+digraph view_auto_middle {
+compound=true;
+
+b [color=red, shape=box, label=B];
+}

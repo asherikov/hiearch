@@ -61,6 +61,9 @@ Nodes and edges are automatically tagged based on their structural relationships
 - Edges with a style reference get `hh:style:<style_id>` tag, plus tags for all parent styles up the style chain
 - Entities that reference a style with `tags: false` inherit visual properties
   but do NOT get `hh:style:*` tags
+- Nodes referencing a style with `propagate_tags: false` inherit visual
+  properties but receive neither the style's tags nor its generated
+  `hh:style:*` tags
 
 Tags propagate through the hierarchy: a node with scope `a` gets `hh:scope:a`, and if `a` itself has scope `g`, the node also gets `hh:scope:g`. The same applies to style chains. Entities without tag inheritance are excluded from style tag propagation.
 
@@ -319,6 +322,8 @@ it references either.
 - A plain `style: id` reference applies to both node and scope visualizations.
 - `tags` defaults to `true`; `tags: false` disables inherited and automatic
   style tags.
+- `propagate_tags: false` on a style node prevents its tags from propagating
+  to referencing nodes; it is not inherited by intermediate styles.
 - Each subsection key styles its own visualization. A node subsection selects
   `node` and `scope` independently; an omitted `scope` key reuses the `node`
   style, and an omitted `node` key leaves the node visualization with its own

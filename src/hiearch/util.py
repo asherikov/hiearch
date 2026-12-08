@@ -78,11 +78,13 @@ def merge_style_result(secondary, primary, with_tags=True):
     result = dict(secondary)
     result.update(primary)
 
-    # the style keys of the secondary describe its own inheritance, they must
-    # not be propagated, otherwise an entity referencing a style inherits the
-    # tag inheritance of that style instead of using its own
+    # the style keys of the secondary describe its own inheritance and tag
+    # propagation, they must not be propagated, otherwise an entity referencing
+    # a style inherits the tag behavior of that style instead of using its own
     if 'style_tags' not in primary:
         result.pop('style_tags', None)
+    if 'propagate_tags' not in primary:
+        result.pop('propagate_tags', None)
 
     if 'tags' in result:
         result['tags'] = ensure_set(result['tags'])
@@ -342,17 +344,20 @@ def apply_styles(styled_entities, entities, is_view=False, *, style_merger, node
                     attribute: entity.get(attribute)
                     for attribute in ('graphviz', 'substitutions')
                 }
+                father_with_tags = with_tags and (
+                    is_view or style_key == 'edge' or father_entity is None
+                    or father_entity.get('propagate_tags', True))
                 if father_entity is not None:
                     if is_view:
                         graphviz = copy.deepcopy(entities[key].get('graphviz'))
                         substitutions = copy.deepcopy(entities[key].get('substitutions'))
                         nodes = copy.deepcopy(entities[key].get('nodes'))
-                        entities[key] = style_merger(father_entity, entity, with_tags)
+                        entities[key] = style_merger(father_entity, entity, father_with_tags)
                         entities[key]['graphviz'] = graphviz
                         entities[key]['substitutions'] = substitutions
                         entities[key]['nodes'] = nodes
                     else:
-                        entities[key] = style_merger(father_entity, entity, with_tags)
+                        entities[key] = style_merger(father_entity, entity, father_with_tags)
                 if view_style_subsection is not None:
                     merge_view_style_subsection(
                         entities[key], view_style_subsection, entities, node_entities, edge_entities)
@@ -364,7 +369,8 @@ def apply_styles(styled_entities, entities, is_view=False, *, style_merger, node
                 nodes_style_applied.add(key)
 
                 if scope_style is not None:
-                    apply_scope_style(entities[key], entities[scope_style], own_attrs, with_tags)
+                    scope_with_tags = with_tags and entities[scope_style].get('propagate_tags', True)
+                    apply_scope_style(entities[key], entities[scope_style], own_attrs, scope_with_tags)
 
                 styled_entities[index], styled_entities[size - 1] = styled_entities[size - 1], styled_entities[index]
                 size -= 1
@@ -393,11 +399,12 @@ def collect_style_ancestors(style, entities, style_key='node'):
     visited = set()
     current = style
     while current is not None and current not in visited:
+        entity = entities.get(current)
+        if (entity is not None and style_key in ('node', 'scope')
+                and not entity.get('propagate_tags', True)):
+            break
         visited.add(current)
-        if current in entities:
-            current = referenced_style(entities[current], style_key)
-        else:
-            current = None
+        current = referenced_style(entity, style_key) if entity is not None else None
     return visited
 
 

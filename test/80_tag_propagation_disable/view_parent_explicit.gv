@@ -1,0 +1,5 @@
+digraph view_parent_explicit {
+compound=true;
+
+parent_style [label=""];
+}

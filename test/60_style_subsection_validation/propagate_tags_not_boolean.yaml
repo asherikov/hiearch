@@ -1,0 +1,3 @@
+nodes:
+    - id: ["A", a]
+      propagate_tags: "false"

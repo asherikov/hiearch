@@ -226,10 +226,14 @@ def normalize_style(node):
     style reference and 'style_notag' style both visualizations, an omitted
     'scope' key falls back to the style referenced by 'node', the node style
     applies to the scope visualization as well, an omitted 'node' key leaves
-    the node visualization with its own attributes only. Deprecated mode
-    specific label formats become the hh_label_format of the corresponding
-    node or scope graphviz attributes.
+    the node visualization with its own attributes only. 'propagate_tags'
+    controls whether tags of this node are inherited by nodes referencing it
+    as a style. Deprecated mode specific label formats become the
+    hh_label_format of the corresponding node or scope graphviz attributes.
     """
+    if 'propagate_tags' in node and not isinstance(node['propagate_tags'], bool):
+        raise RuntimeError(f'Node {node["id"]} propagate_tags must be a boolean')
+
     substitutions = node.get('substitutions')
     if substitutions is None:
         node['substitutions'] = {'node': {}, 'scope': {}}

@@ -1,0 +1,49 @@
+nodes:
+    - id: ["", parent_style]
+      tags: [parent_tag]
+    - id: ["", blocked_style]
+      style: parent_style
+      tags: [blocked_tag]
+      propagate_tags: false
+      graphviz:
+          color: red
+    - id: ["", middle_style]
+      style: blocked_style
+      tags: [middle_tag]
+      graphviz:
+          shape: box
+    - id: ["A", a]
+      style: blocked_style
+    - id: ["B", b]
+      style: middle_style
+    - id: ["C", c]
+      style: blocked_style
+      tags: [own_tag]
+    - id: ["", node_style]
+      tags: [node_tag]
+      graphviz:
+          color: green
+    - id: ["", scope_style]
+      tags: [scope_tag]
+      propagate_tags: false
+      graphviz:
+          shape: box3d
+    - id: ["D", d]
+      style:
+          node: node_style
+          scope: scope_style
+    - id: ["D leaf", d_leaf]
+      scope: d
+views:
+    - id: view_nodes
+      nodes: [a, b, c, d, d_leaf]
+    - id: view_tags
+      tags: [blocked_tag, middle_tag, own_tag, node_tag, scope_tag]
+    - id: view_auto_middle
+      tags: ["hh:style:middle_style"]
+    - id: view_auto_blocked
+      tags: [own_tag, "hh:style:blocked_style", "hh:style:scope_style"]
+    - id: view_parent_explicit
+      tags: [parent_tag]
+    - id: view_parent_auto
+      tags: ["hh:style:parent_style"]

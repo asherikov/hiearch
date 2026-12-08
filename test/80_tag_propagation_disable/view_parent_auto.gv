@@ -1,0 +1,5 @@
+digraph view_parent_auto {
+compound=true;
+
+blocked_style [color=red, label=""];
+}

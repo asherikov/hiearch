@@ -1,0 +1,11 @@
+digraph view_tags {
+compound=true;
+
+scope_style [shape=box3d, label=""];
+node_style [color=green, label=""];
+middle_style [color=red, shape=box, label=""];
+d [color=green, label=D];
+c [color=red, label=C];
+blocked_style [color=red, label=""];
+b [color=red, shape=box, label=B];
+}

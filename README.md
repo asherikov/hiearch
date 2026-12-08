@@ -1084,7 +1084,9 @@ Advanced node styles
 The `style` parameter of nodes accepts a subsection with the optional `node`,
 `scope` and `tags` keys, which select a style per visualization of the node. A
 plain style reference applies to both visualizations, and `tags: false` disables
-tag inheritance.
+tag inheritance. Set `propagate_tags: false` on a style node to prevent its
+tags and generated style tags from propagating to nodes that reference it;
+unlike `tags: false`, this option is declared on the style itself.
 
 <table>
 
@@ -1097,13 +1099,16 @@ tag inheritance.
 nodes:
     # node visualization style
     - id: ["", node_style]
+      tags: [node_tag]
       graphviz:
           shape: box
           style: filled
           fillcolor: lightblue
-    # scope style inherits the node style
+    # scope style inherits attributes, but blocks node_style's tags
     - id: ["", scope_style]
       style: node_style
+      tags: [scope_tag]
+      propagate_tags: false
       graphviz:
           shape: box3d
           fillcolor: lightyellow

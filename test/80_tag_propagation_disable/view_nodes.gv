@@ -1,0 +1,13 @@
+digraph view_nodes {
+compound=true;
+
+subgraph d {
+shape=box3d;
+label=D;
+cluster=true;
+"d.d_leaf" [label="D leaf"];
+}
+c [color=red, label=C];
+b [color=red, shape=box, label=B];
+a [color=red, label=A];
+}
