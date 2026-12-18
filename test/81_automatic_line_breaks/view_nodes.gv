@@ -1,0 +1,26 @@
+digraph view_nodes {
+compound=true;
+
+wrapped [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="A very long\nnode label that\nshould wrap"];
+whitespace_only [shape=box, style=filled, fillcolor=lightblue, width=0.11, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label=""];
+unwrapped [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="A very long node label that should wrap"];
+trailing_backslash [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="foo\ bar\nbaz"];
+short [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="Short label"];
+right_escape [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="line\rbreak text"];
+no_width [shape=box, label="A very long node label without a width constraint"];
+newline_escape [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="line\nbreak text"];
+near_boundary [shape=box, style=filled, fillcolor=lightblue, width=1.05, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="A very long"];
+narrow_short [width=0.5, margin=0.01, fontname=Helvetica, fontsize=12, label="a b"];
+record_label [shape=record, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="{one two three|four five six}"];
+mrecord_label [shape=Mrecord, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="{one two three|four five six}"];
+manual [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="First manual line\nSecond long\nmanual line"];
+long_word [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="Supercalifragilisticexpialidocious\nword"];
+leading_whitespace [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="Supercalifragilisticexpialidocious\nword"];
+html_like_fragment [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="<b>word</b>\nsuffix"];
+left_escape [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="line\lbreak text"];
+html [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td>A very long HTML node label that should not wrap</td></tr></table>>];
+graph_name_escape [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="\G\nx suffix"];
+formatted [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="A very long\nprefix Short\nlabel suffix"];
+backslash_escape [shape=box, style=filled, fillcolor=lightblue, width=1.1, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="literal \\ text"];
+escape_n [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="prefix\n\N\nsuffix"];
+}

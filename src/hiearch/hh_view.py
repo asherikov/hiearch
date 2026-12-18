@@ -501,17 +501,27 @@ def normalize_style(view):
     return True
 
 
+def _reject_hh_attrs(view, section, attrs):
+    hh_attrs = sorted(
+        key for key in attrs
+        if isinstance(key, str) and key.startswith('hh_')
+    )
+    if hh_attrs:
+        raise RuntimeError(
+            f'View {view["id"]} {section} does not support hh_* attributes: {hh_attrs}')
+
+
 def normalize_graphviz(view, style_subsection):
     """Normalize the graphviz section of a view in place.
 
     The graphviz section of a view declares graph settings, flat label formats
-    are not supported. The deprecated node group accepts node_label_format and
-    scope_label_format and normalizes them into node and scope defaults;
-    hh_label_format is not supported there. The graph, scope and edge groups do
-    not support label formats. The subsections grouping the settings per
-    graphviz group are deprecated, they cannot be combined with the flat
-    settings nor with a style subsection. A reserved name is a group only when
-    it holds a mapping, otherwise it is a graph setting of its own.
+    and hh_* attributes are not supported. The deprecated node group accepts
+    node_label_format and scope_label_format and normalizes them into node and
+    scope defaults. The graph, scope and edge groups do not support label
+    formats. The subsections grouping the settings per graphviz group are
+    deprecated, they cannot be combined with the flat settings nor with a style
+    subsection. A reserved name is a group only when it holds a mapping,
+    otherwise it is a graph setting of its own.
     """
     graphviz = view.get('graphviz')
     if not isinstance(graphviz, dict):
@@ -538,10 +548,15 @@ def normalize_graphviz(view, style_subsection):
                 raise RuntimeError(
                     f'View {view["id"]} graphviz.graph does not support label formats: {graph_formats}')
 
+        for group in util.view_graphviz_groups:
+            group_attrs = graphviz.get(group)
+            if not isinstance(group_attrs, dict):
+                continue
+            _reject_hh_attrs(view, f'graphviz.{group}', group_attrs)
+
         defaults = {}
         node_attrs = graphviz.get('node')
         if isinstance(node_attrs, dict):
-            node_attrs.pop('hh_label_format', None)
             for key in ('node_label_format', 'scope_label_format'):
                 if key in node_attrs:
                     defaults[key] = node_attrs.pop(key)
@@ -572,6 +587,8 @@ def normalize_graphviz(view, style_subsection):
     if label_formats:
         raise RuntimeError(
             f'View {view["id"]} graphviz section does not support label formats: {label_formats}')
+
+    _reject_hh_attrs(view, 'graphviz section', flat)
 
     view['graphviz'] = {'graph': flat}
 

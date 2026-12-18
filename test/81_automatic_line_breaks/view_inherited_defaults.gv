@@ -1,0 +1,6 @@
+digraph view_inherited_defaults {
+compound=true;
+node [width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12];
+inherited_override [width=1.0, margin=0.05, fontname=Courier, fontsize=10, label="A very\nlong node\nlabel with\nexplicit\nwrapping\nattributes"];
+inherited [label="A very long\nnode label that\nshould inherit\nwrapping\ndefaults"];
+}

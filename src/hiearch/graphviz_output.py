@@ -6,11 +6,12 @@ import subprocess
 
 import pydot
 
+from . import graphviz_wrapping
 from . import hh_node
 from . import util
 
 
-def get_attributes(node, extended_attrs, mode):
+def get_attributes(node, extended_attrs, mode, node_name=None):
     graphviz = node['graphviz'][mode]
     substitutions = hh_node.get_substitutions(node, mode)
     style = node['style'][mode]
@@ -40,8 +41,25 @@ def get_attributes(node, extended_attrs, mode):
 
     attrs['label'] = attrs['hh_label_format'].format(**substitutions)
 
+    wrap_attrs = dict(extended_attrs['node_defaults'])
+    wrap_attrs.update(attrs)
+    auto_wrap = wrap_attrs.pop('hh_label_auto_wrap', False)
+    attrs.pop('hh_label_auto_wrap', None)
+    if graphviz_wrapping.needs_wrapping(
+        auto_wrap,
+        mode,
+        wrap_attrs,
+        substitutions['label'],
+    ):
+        attrs['label'] = graphviz_wrapping.wrap_label(
+            attrs['label'],
+            wrap_attrs,
+            node_name if node_name is not None else node['id'],
+            extended_attrs.get('graph_name', 'hiearch_label_width'),
+        )
+
     # fix new line in html labels
-    if len(attrs['label']) > 2 and attrs['label'][0] == '<' and attrs['label'][-1] == '>':
+    if graphviz_wrapping.is_html_label(attrs['label']):
         attrs['label'] = attrs['label'].replace("\n", "<br />")
 
     for attr in extended_attrs.keys():
@@ -100,8 +118,14 @@ def generate_tree(graph, tree, nodes, extended_attrs):
 
             if 0 == len(node_tuple['subtree']):
                 graph.add_node(
-                        pydot.Node(node_tuple['key_path'],
-                                   **get_attributes(node, extended_attrs, 'node')))
+                        pydot.Node(
+                            node_tuple['key_path'],
+                            **get_attributes(
+                                node,
+                                extended_attrs,
+                                'node',
+                                node_tuple['key_path'],
+                            )))
             else:
                 subgraph = pydot.Subgraph(
                         graph_name=node_tuple['key_path'],
@@ -124,12 +148,17 @@ def configure_graph(graph, view, graphviz, extended_attrs):
             label_format = graphviz['graph'].pop('hh_label_format')
             extended_attrs['hh_label_format'] = label_format
             extended_attrs['scope_defaults']['hh_label_format'] = label_format
+        extended_attrs['graph_defaults'].update(graphviz['graph'])
         for key, value in graphviz['graph'].items():
             graph.set(key, value)
     if 'node' in graphviz:
         util.process_auto_colors(graphviz['node'], [view['id']])
         if 'hh_label_format' in graphviz['node']:
             extended_attrs['hh_label_format'] = graphviz['node'].pop('hh_label_format')
+        extended_attrs['node_defaults'].update(graphviz['node'])
+        # normalize_graphviz() rejects direct view input; style-derived defaults
+        # must not forward this internal flag to Graphviz.
+        graphviz['node'].pop('hh_label_auto_wrap', None)
         graph.set_node_defaults(**graphviz['node'])
     if 'scope' in graphviz:
         util.process_auto_colors(graphviz['scope'], [view['id']])
@@ -156,8 +185,11 @@ def generate(output_config, view, nodes, copied_resources=None):
     graphviz = copy.deepcopy(view['graphviz'])
 
     extended_attrs = {
+        'graph_name': view['id'],
         'hh_label_format': '{label}',
         'expanded_from': view['expanded_from'],
+        'graph_defaults': {},
+        'node_defaults': {},
         'scope_defaults': {},
         'substitutions': copy.deepcopy(view.get('substitutions') or {'node': {}, 'scope': {}}),
     }

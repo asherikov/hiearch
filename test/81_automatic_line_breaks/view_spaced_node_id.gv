@@ -1,0 +1,5 @@
+digraph view_spaced_node_id {
+compound=true;
+
+"spaced node" [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="A very long\nnode label that\nshould wrap"];
+}

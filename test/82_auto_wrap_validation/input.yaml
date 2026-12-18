@@ -1,0 +1,9 @@
+nodes:
+    - id: ["Invalid automatic wrap value", invalid]
+      graphviz:
+          hh_label_auto_wrap: 'true'
+          width: 1.5
+
+views:
+    - id: view_nodes
+      nodes: [invalid]

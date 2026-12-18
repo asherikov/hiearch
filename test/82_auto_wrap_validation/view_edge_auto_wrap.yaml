@@ -1,0 +1,8 @@
+nodes:
+    - id: ["A", a]
+views:
+    - id: v
+      nodes: [a]
+      graphviz:
+          edge:
+              hh_label_auto_wrap: true

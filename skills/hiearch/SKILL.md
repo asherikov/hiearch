@@ -392,6 +392,25 @@ A label format can be declared by a node or inherited from a style. View node
 and scope defaults, including their label formats, are selected through
 `style.node` and `style.scope`.
 
+#### Automatic Label Wrapping
+
+Set `graphviz.hh_label_auto_wrap: true` to wrap a node label at spaces when it
+would exceed the node's Graphviz `width`. The measurement uses the configured
+`fontname`, `fontsize`, and horizontal `margin`. Manual line breaks are
+preserved, long words are not split, and HTML-like labels and `record`/`Mrecord`
+nodes are not wrapped. The option applies only to node visualizations and
+requires a positive `width`.
+
+```yaml
+nodes:
+    - id: ["A long node label that wraps within a fixed width", a]
+      graphviz:
+          width: 1.5
+          height: 1.0
+          fixedsize: true
+          hh_label_auto_wrap: true
+```
+
 Edges also support `graphviz.hh_label_format`. A string formats the center
 label; a three-item list formats the tail, center and head labels. Fields are
 `{label}`, `{id}`, `{node_in}`, `{node_out}` and `{style}`, plus edge

@@ -1,0 +1,9 @@
+digraph view_graph_defaults {
+width=1.5;
+margin=0.05;
+fontname=Courier;
+fontsize=10;
+compound=true;
+
+graph_defaults [label="A very long node label that should ignore graph defaults"];
+}

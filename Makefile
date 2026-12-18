@@ -69,6 +69,9 @@ test_generic:
 60_style_subsection_validation:
 	${MAKE} stderr_validation TEST=$@ LAUNCH_PREFIX=!
 
+82_auto_wrap_validation:
+	${MAKE} stderr_validation TEST=$@ LAUNCH_PREFIX=!
+
 71_deprecation_warnings:
 	${MAKE} stderr_validation TEST=$@ LAUNCH_PREFIX=
 
@@ -118,11 +121,11 @@ test:
 		69_diagrams_node_modes 70_view_graphviz_scalar_group 72_label_format_icons \
 		73_node_style_map \
 		74_auto_color_coverage 75_formatted_node_labels 76_advanced_node_styles \
-		77_edge_style_subsection 78_legend 79_all_parents 80_tag_propagation_disable || (echo "Failure!" && false)
+		77_edge_style_subsection 78_legend 79_all_parents 80_tag_propagation_disable 81_automatic_line_breaks || (echo "Failure!" && false)
 	@${MAKE} TEST_NOT=! 04_node_cycle 05_style_cycle 19_style_notag_cycle \
 		20_mixed_style_cycle 24_expand_validation || (echo "Failure!" && false)
 	@${MAKE} 35_skill_install 36_list_styles 37_styles_selection 38_diagrams_horizontal \
-		60_style_subsection_validation 71_deprecation_warnings || (echo "Failure!" && false)
+		60_style_subsection_validation 71_deprecation_warnings 82_auto_wrap_validation || (echo "Failure!" && false)
 	@echo "Success!"
 
 clean:

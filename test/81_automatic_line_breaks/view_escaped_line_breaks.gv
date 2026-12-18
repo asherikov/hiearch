@@ -1,0 +1,8 @@
+digraph view_escaped_line_breaks {
+compound=true;
+
+escaped_right_long [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="short \rSupercalifragilisticexpialidocious"];
+escaped_newline_long [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="short \nSupercalifragilisticexpialidocious"];
+escaped_left_long [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="short \lSupercalifragilisticexpialidocious"];
+escaped_backslash_long [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="short \\n\nSupercalifragilisticexpialidocious"];
+}

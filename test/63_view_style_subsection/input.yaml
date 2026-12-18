@@ -94,12 +94,6 @@ views:
       graphviz:
           node:
               scope_label_format: 'S[{label}|{mode}]'
-    # hh_label_format is not accepted in the deprecated node group
-    - id: ignored_node_format
-      nodes: [test1, test2]
-      graphviz:
-          node:
-              hh_label_format: 'I[{label}]'
     # an omitted scope key falls back to the style referenced by the node key,
     # the scope defaults inherit the scope visualization of that style, while
     # the node defaults inherit its node visualization

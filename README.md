@@ -19,6 +19,7 @@
   - [View styles](#view-styles)
   - [Automatic color selection](#automatic-color-selection)
   - [Formatted node labels](#formatted-node-labels)
+  - [Automatic label wrapping](#automatic-label-wrapping)
   - [Advanced node styles](#advanced-node-styles)
   - [Advanced edge styles](#advanced-edge-styles)
   - [Multiscoping](#multiscoping)
@@ -1077,6 +1078,30 @@ view_scopes
 </tr>
 
 </table>
+
+Automatic label wrapping
+------------------------
+
+Set `hh_label_auto_wrap: true` to wrap a node label at spaces when its text is
+wider than the node's Graphviz `width`. The available width accounts for the
+node `margin`, and text is measured with the configured `fontname` and
+`fontsize`. Manual line breaks are preserved, words without spaces are never
+split, and HTML-like labels and `record`/`Mrecord` nodes are not wrapped. The
+option applies to the node visualization and has no effect without a positive
+`width`.
+
+```yaml
+nodes:
+    - id: ["A long node label that wraps within a fixed width", a]
+      graphviz:
+          width: 1.5
+          height: 1.0
+          fixedsize: true
+          hh_label_auto_wrap: true
+```
+
+<img src="https://raw.githubusercontent.com/asherikov/hiearch/master/test/81_automatic_line_breaks/view_nodes.svg" alt="view_nodes" />
+<br /> view_nodes
 
 Advanced node styles
 --------------------

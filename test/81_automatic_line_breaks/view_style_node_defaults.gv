@@ -1,0 +1,5 @@
+digraph view_style_node_defaults {
+compound=true;
+node [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12];
+style_node_defaults [label="A very long\nnode label that\nshould inherit\nwrapping from\nstyle.node"];
+}
