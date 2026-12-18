@@ -1,4 +1,5 @@
 digraph packages_ariles2_graphviz_ws_recursive_in {
+newrank=true;
 compound=true;
 
 subgraph packages_ariles2_graphviz_ws_recursive_in_highlight_scope {

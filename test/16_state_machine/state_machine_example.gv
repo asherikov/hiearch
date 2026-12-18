@@ -1,4 +1,5 @@
 digraph state_machine_example {
+newrank=true;
 rankdir=TB;
 style="rounded, filled";
 fillcolor="#fafafa";

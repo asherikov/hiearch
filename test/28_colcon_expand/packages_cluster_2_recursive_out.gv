@@ -1,4 +1,5 @@
 digraph packages_cluster_2_recursive_out {
+newrank=true;
 compound=true;
 
 subgraph packages_cluster_2_recursive_out_highlight_scope {

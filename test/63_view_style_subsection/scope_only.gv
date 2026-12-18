@@ -1,4 +1,5 @@
 digraph scope_only {
+newrank=true;
 compound=true;
 
 subgraph test1 {

@@ -1,4 +1,5 @@
 digraph view_leaves {
+newrank=true;
 compound=true;
 e [shape=box, style=filled, fillcolor=lightblue, color=red, label=E];
 d [label=D];

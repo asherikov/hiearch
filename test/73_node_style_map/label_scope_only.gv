@@ -1,4 +1,5 @@
 digraph label_scope_only {
+newrank=true;
 compound=true;
 
 label_scope [label=Scope];

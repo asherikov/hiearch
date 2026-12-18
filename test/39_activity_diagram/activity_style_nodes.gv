@@ -1,8 +1,8 @@
 digraph activity_style_nodes {
+newrank=true;
 rankdir=TB;
 style="rounded, filled";
 fillcolor="#fafafa";
-newrank=true;
 clusterrank=global;
 compound=true;
 hh_activity_node [fontsize=12, fontname=Helvetica, margin=0.1, label=""];

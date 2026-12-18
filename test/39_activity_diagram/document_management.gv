@@ -1,8 +1,8 @@
 digraph document_management {
+newrank=true;
 rankdir=TB;
 style="rounded, filled";
 fillcolor="#fafafa";
-newrank=true;
 clusterrank=global;
 compound=true;
 start [fontsize=12, fontname=Helvetica, margin=0.1, shape=circle, style=filled, fillcolor=black, width=0.3, height=0.3, fixedsize=true, label=""];

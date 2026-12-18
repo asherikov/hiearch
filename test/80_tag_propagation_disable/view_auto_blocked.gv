@@ -1,4 +1,5 @@
 digraph view_auto_blocked {
+newrank=true;
 compound=true;
 
 c [color=red, label=C];

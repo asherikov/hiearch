@@ -1,4 +1,5 @@
 digraph subsection_view {
+newrank=true;
 bgcolor=coral;
 compound=true;
 

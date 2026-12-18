@@ -179,6 +179,7 @@ def generate(output_config, view, nodes, copied_resources=None):
     fmt = output_config.fmt
 
     graph = pydot.Dot(graph_name=view['id'], graph_type='digraph')
+    graph.set('newrank', 'true')
 
     # the groups of the view can be shared with its father or with the module
     # level default, they must not be mutated in place

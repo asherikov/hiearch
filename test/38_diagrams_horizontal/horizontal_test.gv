@@ -1,4 +1,5 @@
 digraph horizontal_test {
+newrank=true;
 pad=0;
 splines=polyline;
 nodesep=0.5;

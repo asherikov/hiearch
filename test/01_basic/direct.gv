@@ -1,4 +1,5 @@
 digraph direct {
+newrank=true;
 rankdir=LR;
 compound=true;
 node [fontsize=18, fontname=times];

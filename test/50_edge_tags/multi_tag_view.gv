@@ -1,4 +1,5 @@
 digraph multi_tag_view {
+newrank=true;
 compound=true;
 c [label=C];
 d [label=D];

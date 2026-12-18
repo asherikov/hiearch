@@ -1,4 +1,5 @@
 digraph direct_with_parents {
+newrank=true;
 compound=true;
 subgraph node_b {
 label="Node B";

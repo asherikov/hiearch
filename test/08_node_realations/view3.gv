@@ -1,4 +1,5 @@
 digraph view3 {
+newrank=true;
 compound=true;
 test2 [fillcolor=aqua, style=filled, label="Test 2"];
 test1 [fillcolor=grey, style=filled, label="Test 1"];

@@ -1,4 +1,5 @@
 digraph dual_node_recursive_in_node_h_recursive_in {
+newrank=true;
 compound=true;
 subgraph dual_node_recursive_in_node_h_recursive_in_highlight_scope {
 shape=rectangle;

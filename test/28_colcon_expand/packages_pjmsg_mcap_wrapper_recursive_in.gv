@@ -1,4 +1,5 @@
 digraph packages_pjmsg_mcap_wrapper_recursive_in {
+newrank=true;
 compound=true;
 
 subgraph cluster_0 {

@@ -1,4 +1,5 @@
 digraph recursive_in {
+newrank=true;
 compound=true;
 node_d [label="Node D"];
 node_a [label="Node A"];

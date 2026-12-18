@@ -1,4 +1,5 @@
 digraph expand_recursive_all_node_b_recursive_all {
+newrank=true;
 compound=true;
 node_d [label="Node D"];
 node_a [label="Node A"];

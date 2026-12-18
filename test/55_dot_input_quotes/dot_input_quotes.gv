@@ -1,4 +1,5 @@
 digraph dot_input_quotes {
+newrank=true;
 label=Root;
 rankdir=LR;
 compound=true;

@@ -1,4 +1,5 @@
 digraph packages_cdinit_recursive_in {
+newrank=true;
 compound=true;
 
 subgraph cluster_2 {

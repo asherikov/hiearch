@@ -1,4 +1,5 @@
 digraph direct {
+newrank=true;
 compound=true;
 node_a [label="Node A"];
 node_c [label="Node C"];

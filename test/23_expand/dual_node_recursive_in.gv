@@ -1,4 +1,5 @@
 digraph dual_node_recursive_in {
+newrank=true;
 compound=true;
 node_f [label="Node F"];
 node_h [label="Node H"];

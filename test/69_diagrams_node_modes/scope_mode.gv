@@ -1,4 +1,5 @@
 digraph scope_mode {
+newrank=true;
 compound=true;
 subgraph parent {
 shape=box;

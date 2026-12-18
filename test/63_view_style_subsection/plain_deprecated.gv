@@ -1,4 +1,5 @@
 digraph plain_deprecated {
+newrank=true;
 rankdir=LR;
 bgcolor=coral;
 compound=true;

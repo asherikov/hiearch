@@ -1,4 +1,5 @@
 digraph packages_intrometry_pjmsg_topic_recursive_out {
+newrank=true;
 compound=true;
 
 subgraph cluster_3 {

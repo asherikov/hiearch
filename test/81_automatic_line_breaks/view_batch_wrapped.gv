@@ -1,4 +1,5 @@
 digraph view_batch_wrapped {
+newrank=true;
 compound=true;
 
 batch_wrapped [shape=box, style=filled, fillcolor=lightblue, width=1.5, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="word0 word1\nword2 word3\nword4 word5\nword6 word7\nword8 word9\nword10 word11\nword12 word13\nword14 word15\nword16 word17\nword18 word19\nword20 word21\nword22 word23\nword24 word25\nword26 word27\nword28 word29\nword30 word31\nword32 word33\nword34 word35\nword36 word37\nword38 word39\nword40 word41\nword42 word43\nword44 word45\nword46 word47\nword48 word49\nword50 word51\nword52 word53\nword54 word55\nword56 word57\nword58 word59\nword60 word61\nword62 word63\nword64 word65\nword66 word67\nword68 word69\nword70 word71\nword72 word73\nword74 word75\nword76 word77\nword78 word79\nword80 word81\nword82 word83\nword84 word85\nword86 word87\nword88 word89\nword90 word91\nword92 word93\nword94 word95\nword96 word97\nword98 word99"];

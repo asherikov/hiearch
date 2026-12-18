@@ -1,4 +1,5 @@
 digraph precedence_node {
+newrank=true;
 compound=true;
 
 own [label="F[Own|node]"];

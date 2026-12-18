@@ -1,4 +1,5 @@
 digraph parent {
+newrank=true;
 compound=true;
 node_a [label="Node A"];
 node_b [label="Node B"];

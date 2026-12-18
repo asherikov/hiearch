@@ -1,4 +1,5 @@
 digraph default {
+newrank=true;
 compound=true;
 node2 [shape=rectangle, style=filled, fillcolor="#2ba516", color="#c4971b", fontcolor="#968b89", bgcolor="#d012ae", label=B];
 node1 [fillcolor="#986077", shape=rectangle, style=filled, label=A];

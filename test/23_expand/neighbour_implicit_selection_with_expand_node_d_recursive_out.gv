@@ -1,4 +1,5 @@
 digraph neighbour_implicit_selection_with_expand_node_d_recursive_out {
+newrank=true;
 compound=true;
 subgraph neighbour_implicit_selection_with_expand_node_d_recursive_out_highlight_scope {
 shape=rectangle;

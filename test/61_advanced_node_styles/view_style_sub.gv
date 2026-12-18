@@ -1,4 +1,5 @@
 digraph view_style_sub {
+newrank=true;
 compound=true;
 n [label=N];
 m [shape=box, style=filled, fillcolor=lightblue, label=M];

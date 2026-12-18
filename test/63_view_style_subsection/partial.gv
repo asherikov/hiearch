@@ -1,4 +1,5 @@
 digraph partial {
+newrank=true;
 compound=true;
 node [fontsize=24, fontname=times];
 subgraph test1 {

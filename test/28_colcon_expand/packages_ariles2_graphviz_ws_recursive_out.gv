@@ -1,4 +1,5 @@
 digraph packages_ariles2_graphviz_ws_recursive_out {
+newrank=true;
 compound=true;
 
 subgraph cluster_3 {

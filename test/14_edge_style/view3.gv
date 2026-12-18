@@ -1,4 +1,5 @@
 digraph view3 {
+newrank=true;
 compound=true;
 test3 [label="Test 3"];
 test3 -> test3 [color=blue, dir=both, label=test1];

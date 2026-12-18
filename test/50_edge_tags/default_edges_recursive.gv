@@ -1,4 +1,5 @@
 digraph default_edges_recursive {
+newrank=true;
 compound=true;
 c [label=C];
 d [label=D];

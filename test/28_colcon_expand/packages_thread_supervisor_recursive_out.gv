@@ -1,4 +1,5 @@
 digraph packages_thread_supervisor_recursive_out {
+newrank=true;
 compound=true;
 
 subgraph packages_thread_supervisor_recursive_out_highlight_scope {

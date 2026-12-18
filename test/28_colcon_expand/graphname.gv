@@ -1,4 +1,5 @@
 digraph graphname {
+newrank=true;
 compound=true;
 subgraph cluster_0 {
 label=intrometry;

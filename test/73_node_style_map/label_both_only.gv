@@ -1,4 +1,5 @@
 digraph label_both_only {
+newrank=true;
 compound=true;
 
 label_both [label="N[Both]"];

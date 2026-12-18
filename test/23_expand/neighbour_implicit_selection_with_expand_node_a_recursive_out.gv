@@ -1,4 +1,5 @@
 digraph neighbour_implicit_selection_with_expand_node_a_recursive_out {
+newrank=true;
 compound=true;
 node_d [label="Node D"];
 node_c [label="Node C"];

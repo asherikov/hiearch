@@ -1,4 +1,5 @@
 digraph view_with_style2 {
+newrank=true;
 compound=true;
 style2 [label=style2];
 }

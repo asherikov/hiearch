@@ -1,4 +1,5 @@
 digraph view_intermediate_style {
+newrank=true;
 compound=true;
 c [label=C];
 b [shape=box, color=blue, label=B];

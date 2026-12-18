@@ -1,4 +1,5 @@
 digraph legend {
+newrank=true;
 rankdir=TB;
 pad=0;
 nodesep=0.25;

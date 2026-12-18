@@ -1,4 +1,5 @@
 digraph view_default {
+newrank=true;
 compound=true;
 node_c [fillcolor=grey, style=filled, label="Node C"];
 }

@@ -1,4 +1,5 @@
 digraph tag_based_recursive_out {
+newrank=true;
 compound=true;
 node_a [label="Node A"];
 node_b [label="Node B"];

@@ -1,4 +1,5 @@
 digraph view_escaped_line_breaks {
+newrank=true;
 compound=true;
 
 escaped_right_long [shape=box, style=filled, fillcolor=lightblue, width=1.0, height=1.0, fixedsize=true, margin=0.05, fontname=Helvetica, fontsize=12, label="short \rSupercalifragilisticexpialidocious"];

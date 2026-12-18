@@ -1,0 +1,8 @@
+digraph override {
+newrank=false;
+compound=true;
+
+b [label=B];
+a [label=A];
+a -> b;
+}

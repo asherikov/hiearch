@@ -1,4 +1,5 @@
 digraph scalar_group {
+newrank=true;
 scope=box3d;
 compound=true;
 subgraph a {

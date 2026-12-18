@@ -1,4 +1,5 @@
 digraph behavior_view_behavior1_recursive_out {
+newrank=true;
 compound=true;
 
 behavior2 [label="Behavior 2"];

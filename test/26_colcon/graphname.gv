@@ -1,4 +1,5 @@
 digraph graphname {
+newrank=true;
 compound=true;
 graphite_to_mcap [label="graphite_to_mcap"];
 subgraph cluster_3 {

@@ -1,4 +1,5 @@
 digraph view_custom {
+newrank=true;
 compound=true;
 node_a [fillcolor=grey, style=filled, label="Node A"];
 node_b [fillcolor=grey, style=filled, label="Node B"];

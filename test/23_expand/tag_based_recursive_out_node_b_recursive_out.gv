@@ -1,4 +1,5 @@
 digraph tag_based_recursive_out_node_b_recursive_out {
+newrank=true;
 compound=true;
 subgraph tag_based_recursive_out_node_b_recursive_out_highlight_scope {
 shape=rectangle;

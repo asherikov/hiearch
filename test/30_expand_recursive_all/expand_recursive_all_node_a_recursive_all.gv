@@ -1,4 +1,5 @@
 digraph expand_recursive_all_node_a_recursive_all {
+newrank=true;
 compound=true;
 node_e [label="Node E"];
 subgraph expand_recursive_all_node_a_recursive_all_highlight_scope {

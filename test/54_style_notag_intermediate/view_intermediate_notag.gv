@@ -1,4 +1,5 @@
 digraph view_intermediate_notag {
+newrank=true;
 compound=true;
 c [label=C];
 a [shape=box, color=red, label=A];

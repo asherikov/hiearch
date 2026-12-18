@@ -1,4 +1,5 @@
 digraph packages_cdinit_ros2_recursive_out {
+newrank=true;
 compound=true;
 
 subgraph cluster_2 {

@@ -1,4 +1,5 @@
 digraph view1 {
+newrank=true;
 compound=true;
 db [label=DB];
 app [label=App];

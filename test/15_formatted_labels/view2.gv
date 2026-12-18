@@ -1,4 +1,5 @@
 digraph view2 {
+newrank=true;
 compound=true;
 subgraph test1 {
 label=<<table><tr><td><img src="icon_test1.svg"/></td><td>Scope: Test 1</td></tr></table>>;

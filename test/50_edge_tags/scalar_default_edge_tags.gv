@@ -1,4 +1,5 @@
 digraph scalar_default_edge_tags {
+newrank=true;
 compound=true;
 c [label=C];
 d [label=D];

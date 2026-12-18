@@ -878,6 +878,10 @@ views:
 View styles
 -----------
 
+`hiearch` sets Graphviz's `newrank` attribute to `true` by default. This is
+required for complicated plots involving clusters. Set `newrank: "false"` in a
+view's `graphviz` section to force Graphviz's default ranking behavior.
+
 <table>
 
 <tr>

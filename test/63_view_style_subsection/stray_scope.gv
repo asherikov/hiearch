@@ -1,4 +1,5 @@
 digraph stray_scope {
+newrank=true;
 style=filled;
 bgcolor=coral;
 compound=true;

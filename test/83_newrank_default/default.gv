@@ -1,0 +1,8 @@
+digraph default {
+newrank=true;
+compound=true;
+
+b [label=B];
+a [label=A];
+a -> b;
+}

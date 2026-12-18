@@ -1,4 +1,5 @@
 digraph view_with_style1 {
+newrank=true;
 compound=true;
 child_with_tags [label="child_with_tags"];
 style1 [label=style1];

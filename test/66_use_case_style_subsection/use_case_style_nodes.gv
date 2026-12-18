@@ -1,4 +1,5 @@
 digraph use_case_style_nodes {
+newrank=true;
 rankdir=TB;
 style="rounded, filled";
 fillcolor="#fafafa";
